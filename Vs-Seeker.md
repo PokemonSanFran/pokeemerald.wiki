@@ -81,20 +81,17 @@ If the Vs. Seeker is charged and used in a [valid location](https://github.com/P
 ## Functional Changes from Fire Red
 This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
 
-This section of the documentation follows the following format:
+### Gym Leader Rematches 
+#### [`src/vs_seeker.c`]
+Emerald's Match Call supports Gym Leader rematches, but Fire Red / Leaf Green's VS Seeker does not.
 
-###
-```diff
-void OriginalFRLGSeeker(void)
-{
--   bool8 isFRLG = true;
-+   bool8 isEmerald = true;
-}
-```
-## Valid Locations
-### [`src/item_use.c`]()
+To enable these rematches, the Vs. Seeker will function inside Gyms. Gym Leaders will respond as regular Trainers do.
 
-**Fire Red / Leaf Green**: The Vs. Seeker can only be used in places that are:
+### Valid Locations
+#### [`src/item_use.c`]()
+The Vs. Seeker can only be used in places that are:
+
+**Fire Red / Leaf Green**: 
 * Towns (`MAP_TYPE_TOWN`)
 * Cities (`MAP_TYPE_CITY`)
 * Routes (`MAP_TYPE_ROUTE`)
@@ -104,11 +101,12 @@ void OriginalFRLGSeeker(void)
     * [Berry Forest]()
     * [Pattern Bush]()
 
-**Emerald**: The Vs. Seeker can only be used in places that are: 
+**Emerald**:
 * Towns (`MAP_TYPE_TOWN`)
 * Cities (`MAP_TYPE_CITY`)
 * Routes (`MAP_TYPE_ROUTE`)
 * Ocean Routes (`MAP_TYPE_OCEAN_ROUTE`) 
+* Indoor (`MAP_TYPE_INDOOR`) **and** a [Pokémon Gym]()
 * or are not:
     * [Mt Pyre's Summit]()
     * [Safari Zone Areas]()
@@ -116,8 +114,23 @@ void OriginalFRLGSeeker(void)
     * [Southern Island]()
 
 ### Rematch Difficulty
+#### [`src/vs_seeker.c`]()
 
-### Gym Leader Rematches
+Some Trainers that can be rematched have several different teams that increase in difficulty. When a trainer is rematched, the `trainerID` that is loaded depeneds on the player's progress through the game. These checkpoints are when the player: 
+
+**Fire Red / Leaf Green**:
+1. gets the Vs. Seeker (`FLAG_GOT_VS_SEEKER`)
+2. visits in Celdaon City for the first time (`FLAG_WORLD_MAP_CELADON_CITY`)
+3. visits in Fuschia City for the first time (`FLAG_WORLD_MAP_FUCHSIA_CITY`)
+4. becomes the Pokemon League Champion for the first time (`FLAG_SYS_GAME_CLEAR`)
+5. delivers the Sapphire to Celio (`FLAG_SYS_CAN_LINK_WITH_RS`)
+
+**Emerald**: 
+1. gets the Vs. Seeker (`FLAG_GOT_VS_SEEKER`)
+2. visits Lavaridge Town for the first time (`FLAG_VISITED_LAVARIDGE_TOWN`)
+3. visits Fortree City for the first time (`FLAG_VISITED_FORTREE_CITY`)
+4. becomes the Pokemon League Champion for the first time (`FLAG_SYS_GAME_CLEAR`)
+5. defeats Steven in Meteor Falls (`FLAG_DEFEATED_METEOR_FALLS_STEVEN`)
 
 # Developer Functionality
 
