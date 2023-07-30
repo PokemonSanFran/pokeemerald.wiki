@@ -1,22 +1,30 @@
+# if you are reading this, this branch is not ready for public consumption and I would not reccomend merging it at this time
+
 ![Vs Seeker Header](https://archives.bulbagarden.net/media/upload/9/93/VS_Seeker.png)
 
 # Introduction
 ![Demo of Brendan opening the bag, using the VS Seeker and getting responses]()
 
-This is a port of the Vs. Seeker from Pokémon FireRed/LeafGreen for use in decomp projects.
+This is a port of the Vs. Seeker from Pokémon Fire Red/LeafGreen for use in decomp projects.
 
 **Thank you very much** to Jaizu who originally wrote this implementation. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#contributions)
 
 # Features
-## Trainers Ready For Rematch
+When the Vs. Seeker is used, the Trainers currently visible to the player will indicate one of three states:
 
-## Undefeated Trainers
+## Ready For Rematch
+This Trainer is ready for a rematch! Talking to them will statt another battle. These trainers will show a !! over the heads and begin to spin in place.
+
+## Undefeated
+This Trainer has not been defeated for the first time. These trainers will show a ! over their head.
+
+## Not Ready For Rematch
+This Trainer is not ready for a rematch. These Trainers will show a X over their heads.
 
 # Installation
 These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), and have a basic understanding of C. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
 
 ## git merge (recommended)
-
 From the root directory of your project, run the following commands in your terminal program of choice:
 
 ```bash
@@ -39,22 +47,77 @@ pokeemerald already has a system for rematches, called [Match Call](https://bulb
 To fix this, Match Call's ability to toggle the rematch state of a Trainer has been disabled. This is further discussed in [Match Call Changes](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#match_call_changes).
 
 ## Animation Changes
+Fire Red and LeafGreen show custom aniamtions for both the use and response of the VS Seeker. Those animations do not exist in Emerald, and this branch has been adapated as such. Developers can restore those animations, which is covered in [restoring animations](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#restoring_animations).
 
 ### May / Brendan
+![Gif of Red using the VS Seeker in FRLG]()
+![Gif of May using a Field Move in Emerald]()
+
+The VS Seeker animation has been replaced with the Field Move animation.
 
 ### Trainers
+![Gif of Trainer using raising their hand and jumping FRLG]()
+![Gif of Trainer spinning in place in Dppt]()
 
-# Vs. Seeker Functionality
+Trainers who are ready to rematch do not raise their hand and jump in place, but instead will spin in place like they do in the Sinnoh games (Diamond, Pearl, Platinum, Brilliant Diamond, Shining Pearl).
 
+# Functionality
 ## Charge Battery
+Once the player recieves the Vs. Seeker, `gSaveBlock1Ptr->trainerRematchStepCounter` increases by 1 everytime the player takes a step, until it equals `VSSEEKER_RECHARGE_STEPS` (which is default 100).
+
+The Vs. Seeker cannot be used until the Vs. Seeker is charged, and attempting to do so will return an error message.
+
+![Gif of the user trying to use the Vs. Seeker when the battery is not fully charged.]()
+
+> The battery isn't charged enough.
+
+> No. of steps required to fully
+
+> charge the battery: N
 
 ## Usage
+If the Vs. Seeker is charged and used in a [valid location](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#valid_locations), the Trainers that are on screen will indicate their state Talking to the Trainers that have a [valid battle state](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#features), will begin a rematch battle against them. The [difficulty level](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#rematch_difficulty) will depend on the player's progress throughout the game.
 
-## Rematch Difficulty
+## Functional Changes from Fire Red
+This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
 
+This section of the documentation follows the following format:
+
+###
+```diff
+void OriginalFRLGSeeker(void)
+{
+-   bool8 isFRLG = true;
++   bool8 isEmerald = true;
+}
+```
 ## Valid Locations
+### [`src/item_use.c`]()
 
-## Gym Leader Rematches
+**Fire Red / Leaf Green**: The Vs. Seeker can only be used in places that are:
+* Towns (`MAP_TYPE_TOWN`)
+* Cities (`MAP_TYPE_CITY`)
+* Routes (`MAP_TYPE_ROUTE`)
+* or are not:
+    * [Viridian Forest]()
+    * [Mt. Ember's Exterior]()
+    * [Berry Forest]()
+    * [Pattern Bush]()
+
+**Emerald**: The Vs. Seeker can only be used in places that are: 
+* Towns (`MAP_TYPE_TOWN`)
+* Cities (`MAP_TYPE_CITY`)
+* Routes (`MAP_TYPE_ROUTE`)
+* Ocean Routes (`MAP_TYPE_OCEAN_ROUTE`) 
+* or are not:
+    * [Mt Pyre's Summit]()
+    * [Safari Zone Areas]()
+    * [Sky Pillar's Top]()
+    * [Southern Island]()
+
+### Rematch Difficulty
+
+### Gym Leader Rematches
 
 # Developer Functionality
 
@@ -62,7 +125,7 @@ To fix this, Match Call's ability to toggle the rematch state of a Trainer has b
 
 ## Match Call Changes
 
-## Enabling Animations
+## Restoring Animations
 
 # Known Issues
 
@@ -71,8 +134,8 @@ There are none at this time!
 # Support
 
 ## Frequently Asked Questions (FAQ)
-
 There are none at this time.
+
 If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [pokeemerald](https://discord.gg/yG8zpMVr8x) channel of the pret Discord server. You can tag `psf` or `671gz` and we will try to help if we can.
 
 # Donations
