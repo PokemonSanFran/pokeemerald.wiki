@@ -135,11 +135,90 @@ Some Trainers that can be rematched have several different teams that increase i
 # Developer Functionality
 
 ## Modifying Trainers
+TODO : Change from sVsSeekerData to gRematchTable
 
 ## Match Call Changes
+* `IsTrainerReadyForRematch` and `ShouldTryRematchBattle` have been commented out and replaced with Vs. Seeker variants. They are still found in `src/battle_setup.c`.
+* `IncrementRematchStepCounter` normally increases the step counter every step if the player has five badges, and is used to judge if a Match Call Trainer wants a rematch. The step counter is no longer relevant to a Trainer's rematch state, so it has been disabled.
+* `TryUpdateRandomTrainerRematches` no longer runs when transitionning to a new map, meaning that a Trainer's rematch state will only be toggled via the Vs. Seeker.
 
 ## Restoring Animations
+![Red using Vs. Seeker and Trainers jumping in response]()
+Enabling animations will require the developer to either create sprites for the desired case.
 
+### Brendan / May
+![Brendan Vs. Seeker Sprite Sheet]()
+The Vs. Seeker animation for protagaonists requires its own sprite sheet, arranged as seen above. The animation will then need to be enabled. Uncommenting the listed items in the following files will enable the animation for that protagonist.
+
+#### src/field_player_avatar.c
+* `PLAYER_AVATAR_STATE_VSSEEKER` (both instances)
+
+#### include/constants/event_objects.h
+* `OBJ_EVENT_GFX_BRENDAN_VS_SEEKER`
+* `OBJ_EVENT_GFX_MAY_VS_SEEKER`
+
+#### src/data/object_events/object_event_pic_tables.h
+* `sPicTable_MayVSSeeker`
+* `sPicTable_BrendanVSSeeker`
+
+#### src/data/object_events/object_event_graphics_info.h
+* `gObjectEventGraphicsInfo_BrendanVSSeeker`
+* `gObjectEventGraphicsInfo_MayVSSeeker`
+
+#### src/data/object_events/object_event_graphics_info_pointers.h
+* `&gObjectEventGraphicsInfo_BrendanVSSeeker`
+* `&gObjectEventGraphicsInfo_MayVSSeeker`
+
+#### src/data/object_events/object_event_graphics.h
+* `gObjectEventPic_BrendanVSSeeker`
+* `gObjectEventPic_MayVSSeeker`
+
+### Trainers
+![Trainer Sprite Sheet with raised hand and jump animation]()
+To give a specific NPC the raise hand and jump aniamtion, their  spritesheet must be modified to include states those states. 
+
+For each NPC, in `GetRunningBehaviorFromGraphicsId`, the applicable NPC's switch case will need to be changed from `MOVEMENT_TYPE_ROTATE_CLOCKWISE`.
+
+In this example, the Beauty has been given the new animation.
+
+```diff
+    switch (graphicsId)
+    {
+        case OBJ_EVENT_GFX_TUBER_M:
+        case OBJ_EVENT_GFX_TUBER_F:
+        case OBJ_EVENT_GFX_GENTLEMAN:
+-       case OBJ_EVENT_GFX_BEAUTY:
+        case OBJ_EVENT_GFX_BLACK_BELT:
+        case OBJ_EVENT_GFX_BUG_CATCHER:
+        case OBJ_EVENT_GFX_EXPERT_F:
+        case OBJ_EVENT_GFX_EXPERT_M:
+        case OBJ_EVENT_GFX_FISHERMAN:
+        case OBJ_EVENT_GFX_CAMPER:
+        case OBJ_EVENT_GFX_TWIN:
+        case OBJ_EVENT_GFX_LITTLE_BOY:
+        case OBJ_EVENT_GFX_MAN_3:
+        case OBJ_EVENT_GFX_PICNICKER:
+        case OBJ_EVENT_GFX_YOUNGSTER:
+        case OBJ_EVENT_GFX_LITTLE_GIRL:
+        case OBJ_EVENT_GFX_LASS:
+        case OBJ_EVENT_GFX_WOMAN_1:
+        case OBJ_EVENT_GFX_WOMAN_2:
+        case OBJ_EVENT_GFX_HIKER:
+        case OBJ_EVENT_GFX_SAILOR:
+            return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
+-           //return MOVEMENT_TYPE_RAISE_HAND_AND_JUMP;
++       case OBJ_EVENT_GFX_BEAUTY:
++           return MOVEMENT_TYPE_RAISE_HAND_AND_JUMP;
+        case OBJ_EVENT_GFX_TUBER_M_SWIMMING:
+        case OBJ_EVENT_GFX_SWIMMER_M:
+        case OBJ_EVENT_GFX_SWIMMER_F:
+            //return MOVEMENT_TYPE_RAISE_HAND_AND_SWIM;
+            return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
+        default:
+            //return MOVEMENT_TYPE_RAISE_HAND_AND_STOP;
+            return MOVEMENT_TYPE_FACE_DOWN;
+    }
+```
 # Known Issues
 
 There are none at this time!
