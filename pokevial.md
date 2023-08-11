@@ -4,7 +4,7 @@
 ![Demo of Pokevial features]()
 This branch allows developers to use the Pokévial item in their decomp projects. This item (or similar items) are found in many classic RPGs. This implemention was inspired by the Pokévial found in [Inclement Emerald](https://www.pokecommunity.com/showthread.php?t=457039), [Radical Red](https://www.pokecommunity.com/showthread.php?t=437688), or the Temessence Phial from [Temtem](https://temtem.wiki.gg/wiki/Temessence_Phial).
 
-**Thank you very much** to BuffelSaft for their contributions. [Please read more about their contributions and support their projects!]()
+**Thank you very much** to BuffelSaft for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald-fork/wiki/pokevial#contributors)
 
 # Features 
 ## Heal Party
@@ -54,32 +54,34 @@ Conversely, a developer could decrease the size to a single byte by only storing
 ## Doses
 The player can use the Pokevial for as many doses as they currently have. The maximum number of doses is determined by the size of the Pokevial. The number of doses can be refilled.
 
-### GetDose
+### [GetDose](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L25)
 Doses are stored in the upper four bits of `gSaveBlock1Ptr->pokevialData`. GetDose returns the current number of doses.
 
-### DoseDown
+### [DoseDown](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L76C10-L76C10)
 This is used to decrease the current number of doses. The current number of doses will never equal less than 0. One dose is automatically consumed everytime the player successfully uses the Pokévial. This can be changed by changing the value of [`VIAL_STANDARD_DOSE`](). 
 
-### DoseUp
+### [DoseUp](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L47)
 This is used to increase the current number of doses. If the player's current number of doses + X would be greater than the Pokevial's current size, the player will be left with a number of doses equal to the current size. 
 
 This can be used to help the player through a difficult dungeon or stretch of Trainers.
+
 ## Size
 The size of the Pokevial limits the maximum number of doses that player has at any given point in time. The size can be changed by the developer.
 
-### GetSize
+### [GetSize](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L30C2-L30C2)
 The Pokevial's size is stored in the lower four bits of `gSaveblock1->pokevialData`. GetSize returns the size of the Pokevial.
-### SizeDown 
+
+### [SizeDown](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L60)
 This is used to decrease the size of the Pokevial. The size of the Pokevial will never be less than `VIAL_MIN_SIZE`. If the current number of doses is greater than the size of the Pokevial, the number of doses is reduced to match the size of the Pokevial.
 
 This can be used by developers to modify the difficulty of a specific portion of the game, or punish the player for failing to complete a task.
 
-### SizeUp
+### [SizeUp](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L35)
 This is used to increase the size of the Pokevial. The size of the Pokevial will never be greater than `VIAL_MAX_SIZE`. 
 
 This can be used by developers to reward the player for compelting a quest or winning a difficult battle.
 
-## Refill
+## [Refill](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L88)
 Increases the current number of doses to match the current size of the Pokevial. 
 
 This automatically occurs when `HealPlayerParty`, the scripting command that is used to heal the player's party (both in and out of a Pokemon Center).
@@ -87,39 +89,69 @@ This automatically occurs when `HealPlayerParty`, the scripting command that is 
 ## Scripting Macros
 **`pokevialgetdose`**: Returns the current number of doses and stores it in `VAR_0x8006`.
 
-**`specialvar X PokevialGetDose`**: Returns the current number of doses and stores it in the location `X` specified by the developer, such as `VAR_0x8005`.
+**`specialvar X,PokevialGetDose`**: Returns the current number of doses and stores it in the location `X` specified by the developer, such as `VAR_0x8005`.
 
-**`pokevial GET DOSE`**: Returns the current number of doses, but does not store it anywhere.
+**`pokevial GET, DOSE`**: Returns the current number of doses, but does not store it anywhere.
 
 **`pokevialremovedose`**: Removes `VIAL_STANDARD_DOSE` dose from the current number of doses.
 
-**`pokevial VIAL_REMOVE VIAL_DOSE X`**: Removes X doses from the current number of doses.
+**`pokevial VIAL_REMOVE, VIAL_DOSE X`**: Removes X doses from the current number of doses.
 
 **`pokevialadddose`**: Adds `VIAL_STANDARD_DOSE` dose to the current number of doses.
 
-**`pokevial VIAL_ADD VIAL_DOSE X`**: Adds X doses to the current number of doses. 
+**`pokevial VIAL_ADD, VIAL_DOSE X`**: Adds X doses to the current number of doses. 
 
 **`pokevialgetsize`**: Returns the size of the Pokevial and stores it in `VAR_0x8006`.
 
-**`specialvar X PokevialGetSize`**: Returns the size of the Pokevial and stores it in the location `X` specified by the developer, such as `VAR_0x8006`.
+**`specialvar X,PokevialGetSize`**: Returns the size of the Pokevial and stores it in the location `X` specified by the developer, such as `VAR_0x8006`.
 
-**`pokevial GET SIZE`**: Returns the current numbet of doses, but does not store it anywhere.
+**`pokevial GET, SIZE`**: Returns the current numbet of doses, but does not store it anywhere.
 
 **`pokevialdecreasesize`**: Decreases the size of the Pokevial by 1.
 
-**`pokevial VIAL_DECREASE VIAL_SIZE X`**: Decreases the size of the Pokevial by X.
+**`pokevial VIAL_DECREASE,VIAL_SIZE X`**: Decreases the size of the Pokevial by X.
 
 **`pokevialincreasesize`**: Increases the size of the Pokevial by 1.
 
-**`pokevial VIAL_INCREASE VIAL_SIZE X`**: Increases the size of the Pokevial by X.
+**`pokevial VIAL_INCREASE,VIAL_SIZE X`**: Increases the size of the Pokevial by X.
 
 **`pokevialreward`**: Increases the size of the Pokevial by 1, refills the Pokevial, returns the success status, and stores the result in `VAR_RESULT`.
 
 **`pokevialrefill`**: Refills the Pokevial, returns the success status, and stores the result in `VAR_RESULT`.
 
-**`specialvar X PokevialRefill`**: Refills the Pokevial, returns the success status, and stores it in the location `X` specified by the developer, such as `VAR_0x8006`.
+**`specialvar X,PokevialRefill`**: Refills the Pokevial, returns the success status, and stores it in the location `X` specified by the developer, such as `VAR_0x8006`.
 
 **`pokevial REFILL`**: Refills the Pokevial, returns the success status, but does not store it anywhere.
+
+**pokevial** The master macro for interacting with the Pokevial. It takes three arguments, mode, aspect, and amount, but the latter two are optional.
+
+### `pokevial` Arguments
+
+**mode**: What operation are you trying to perform?
+
+| mode | description | aliases|
+| --- | --- | --- |
+| `VIAL_GET` | Get the value of the aspect. | `VIAL_CHECK`
+| `VIAL_UP` | Add to a aspect. | `VIAL_INCREASE`, `VIAL_ADD`, `VIAL_GROW`
+| `VIAL_DOWN` | Subtract from a aspect. | `VIAL_DECREASE`, `VIAL_REMOVE`, `VIAL_SUBTRACT`, `VIAL_SHRINK`, `VIAL_REDUCE`
+| `VIAL_REFILL` | Make the number of doses equal to size. | `VIAL_REFRESH`, `VIAL_RESTORE`
+
+**aspect**: What property of the Pokevial do you want to use? Ignored in `VIAL_REFRESH` mode. When left blank, `aspect` assumes `VIAL_SIZE`.
+
+| aspect | description |
+| --- | --- |
+| `VIAL_DOSE` | The current number of doses available to the player. |
+| `VIAL_SIZE` | The total number of doses available to the player. |
+
+**amount**: What value do you want Pokevial to add or remove? Ignored when in `VIAL_REFILL`, or `VIAL_GET` modes. When left blank, `amount` assumes `1`.
+
+### Examples
+* **`pokevial VIAL_CHECK,VIAL_DOSE`**: Check the number of current doses.
+* **`pokevial VIAL_UP,VIAL_SIZE,15`**: Increase the size of the vial by 15.
+* **`pokevial VIAL_DOWN,VIAL_DOSE,5`**: Reduce the current number of doses by 5. 
+* **`pokevial VIAL_REFRESH`**: Set the current number of doses equal to the size of the Pokevial.
+* **`pokevial VIAL_ADD,VIAL_DOSE,7`**: Increase the current number of doses by 7.
+* **`pokevial VIAL_DECREASE,VIAL_SIZE,12`**: Decrease the size of the vial by 12. 
 
 ## Initalize / GetData / SetData
 When `pokeemerald`'s save data is first initalized, the size of the Pokevial is set to 0. This means the vial cannot hold any doses, making the item unusable. When the Pokevial is interacted with in any way and it is detected to have a size of 0, the vial size and number of doses is set to `VIAL_MIN_SIZE`.
