@@ -57,6 +57,8 @@ Conversely, a developer could decrease the size to a single byte by only storing
 ## Item Usage
 [![Mermaid chart explaining the flow of the Pokevial](https://mermaid.ink/img/pako:eNpdUsuu0zAQ_ZWRNxQp96rOo0mzgE2RqBC6iAsbki5MMiHRdezIcVpC239n7D4Qd-HHnHPmzPhxZJWukeWskfpQtcJY-LYpFS-e9mgO2sgatIFPOMPWYj_uShUW30cc4Yt-wX0nJCFRUWy0g6SY0UAr9gi9Ngi2FQqWUGtKeL8jZbwotqrRpr9pby7QjYD9YOfd21Ilr1XVZAwqC2rqf1Kom4ul067-rz3aTko4CBJbDdOI9wq-floU2xEGOuUMzSTlDC0KibUns9dlqX37r8ODc_ZnUxqwabCyroH1ovhIHtecN9SJc3cMXy6Kr9hryuC-YQ_yRfE0oLrI4LkyiMoRRD08vAtpRDROM46nhDarW8AdnbpI6dOaVr50E93-FYsvYXpLyOhyrhRnAevR9KKr6aWPpQIomW2xx5LltK2FeSlZqc6kE5PVz7OqWG7NhAGbhlpY3HTilxE9yxshxzv6oe6sNndwEIrlR_ab5REPH8MoW0WcL9MsTsKAzSxPHmOeRGkS8nWahUmcngP2R2ty5QFD7_X58hn9n_SGPzzvC5z_Atk849I?type=png)](https://mermaid.live/edit#pako:eNpdUsuu0zAQ_ZWRNxQp96rOo0mzgE2RqBC6iAsbki5MMiHRdezIcVpC239n7D4Qd-HHnHPmzPhxZJWukeWskfpQtcJY-LYpFS-e9mgO2sgatIFPOMPWYj_uShUW30cc4Yt-wX0nJCFRUWy0g6SY0UAr9gi9Ngi2FQqWUGtKeL8jZbwotqrRpr9pby7QjYD9YOfd21Ilr1XVZAwqC2rqf1Kom4ul067-rz3aTko4CBJbDdOI9wq-floU2xEGOuUMzSTlDC0KibUns9dlqX37r8ODc_ZnUxqwabCyroH1ovhIHtecN9SJc3cMXy6Kr9hryuC-YQ_yRfE0oLrI4LkyiMoRRD08vAtpRDROM46nhDarW8AdnbpI6dOaVr50E93-FYsvYXpLyOhyrhRnAevR9KKr6aWPpQIomW2xx5LltK2FeSlZqc6kE5PVz7OqWG7NhAGbhlpY3HTilxE9yxshxzv6oe6sNndwEIrlR_ab5REPH8MoW0WcL9MsTsKAzSxPHmOeRGkS8nWahUmcngP2R2ty5QFD7_X58hn9n_SGPzzvC5z_Atk849I)
 
+## Initalize / GetData / SetData
+
 ## Doses
 
 ### GetDose
@@ -91,6 +93,10 @@ Adds `VIAL_STANDARD_DOSE` dose to the current number of doses.
 
 ##### `pokevial VIAL_ADD VIAL_DOSE X`
 Adds X doses to the current number of doses. If the player's current number of doses + X would be greater than the Pokevial's current size, the player will be left with a number of doses equal to the current size.
+
+## Size
+
+## Refill
 
 There are 30 blank parent quests for you to edit. 
 
