@@ -5,7 +5,7 @@
 
 This branch allows developers to use the Pokévial item in their decomp projects. This item (or similar items) is found in many classic RPGs. This implementation was inspired by the Pokévial found in [Inclement Emerald](https://www.pokecommunity.com/showthread.php?t=457039), [Radical Red](https://www.pokecommunity.com/showthread.php?t=437688), or the Temessence Phial from [Temtem](https://temtem.wiki.gg/wiki/Temessence_Phial).
 
-**Thank you very much** to BuffelSaft for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
+**Thank you very much** to BuffelSaft and Karathan for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
 
 # Features 
 ## Heal Party
@@ -188,6 +188,9 @@ We are currently not taking any donations, so please donate to some of our favor
 # Contributors 
 ## [BuffelSaft](https://github.com/BuffelSaft/)
 * Provided the Pokévial sprite for use
+
+## [Karathan#1337](https://github.com/SBird1337/)
+* Refactored `Task_PokevialLoop`
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
