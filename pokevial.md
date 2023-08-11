@@ -9,17 +9,20 @@ This branch allows developers to use the Pokévial item in their decomp projects
 
 # Features 
 ## Heal Party
-![Gif of the player using the Pokevial and healing their party.]()
+<img alt="Gif of the player using the Pokevial and healing their party." src="https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/0cdddc8f-e412-4215-8878-c7fc3e56a877" width=480 height=320>
+
 The Pokévial heals the player's party.
 
 ## Doses / Size
-![Gif of the ayer trying to use the Pokevial and having no doses left.]()
+<img alt="Gif of the player trying to use the Pokevial and having no doses left." src="https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/dfccaf4f-c6c6-4cbd-a8bb-f2878d82b599" width=480 height=320>
+
 The Pokévial can only be used a set number of times, measured in doses. The maximum number of doses a player can have at a time is measured by the size of the Pokevial. Once the doses are empty, the Pokevial cannot be used again until it is refilled.
 
 Developers can control the number of doses or the size of the Pokevial, (up to 15).
 
 ## Refill
-![Gif of the ayer having no doses, using a Pokemon Center, and then having doses.]()
+<img alt="Gif of the player having no doses, using a Pokemon Center, and then having doses." src="https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/d4726bef-6229-4016-b259-318631dfeefd" width=480 height=320>
+
 The Pokevial is refilled when the player heals their full party (either at a Pokemon Center or a rest stop).
 
 # Installation
@@ -44,7 +47,7 @@ You can manually implement the features using [the diff between this branch and 
 
 # Warnings
 ## Saveblock1 space
-This item consumes 8 bytes of space in `gSaveblock1` - 4 bytes for doses, and 4 bytes the Pokevial size. 15 is the largest value stored in 4 bytes, which means the Pokevial is limited to 15 doses. In theory, a developer could increase this size by increasing the size of `gSaveBlock1Ptr->pokevial` to u16 or u32. This would require manually redefining `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE`.
+This item consumes 8 bytes of space in `gSaveblock1`. 4 bytes for doses, and 4 bytes the Pokevial size. 15 is the largest value stored in 4 bytes, which means the Pokevial is limited to 15 doses. In theory, a developer could increase this size by increasing the size of `gSaveBlock1Ptr->pokevial` to u16 or u32. This would require manually redefining `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE`.
 
 Conversely, a developer could decrease the size to a single byte by only storing a single dose - either the player can or cannot use the Pokévial.
 
