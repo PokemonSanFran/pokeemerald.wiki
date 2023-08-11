@@ -5,7 +5,7 @@
 
 This branch allows developers to use the Pokévial item in their decomp projects. This item (or similar items) is found in many classic RPGs. This implementation was inspired by the Pokévial found in [Inclement Emerald](https://www.pokecommunity.com/showthread.php?t=457039), [Radical Red](https://www.pokecommunity.com/showthread.php?t=437688), or the Temessence Phial from [Temtem](https://temtem.wiki.gg/wiki/Temessence_Phial).
 
-**Thank you very much** to BuffelSaft for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald-fork/wiki/pokevial#contributors)
+**Thank you very much** to BuffelSaft for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
 
 # Features 
 ## Heal Party
@@ -58,13 +58,13 @@ Conversely, a developer could decrease the size to a single byte by only storing
 ## Doses
 The player can use the Pokévial for as many doses as they currently have. The maximum number of doses is determined by the size of the Pokevial. The number of doses can be refilled.
 
-### [GetDose](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L25)
+### [GetDose](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L25)
 Doses are stored in the upper four bits of `gSaveBlock1Ptr->pokevialData`. GetDose returns the current number of doses.
 
-### [DoseDown](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L76C10-L76C10)
+### [DoseDown](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L76C10-L76C10)
 This is used to decrease the current number of doses. The current number of doses will never equal less than 0. One dose is automatically consumed every time player successfully uses the Pokévial. This can be changed by changing the value of [`VIAL_STANDARD_DOSE`](). 
 
-### [DoseUp](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L47)
+### [DoseUp](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L47)
 This is used to increase the current number of doses. If the player's current number of doses + X would be greater than the Pokevial's current size, the player will be left with a number of doses equal to the current size. 
 
 This can be used to help the player through a difficult dungeon or stretch of Trainers.
@@ -72,20 +72,20 @@ This can be used to help the player through a difficult dungeon or stretch of Tr
 ## Size
 The size of the Pokévial limits the maximum number of doses that a player has at any given point in time. The size can be changed by the developer.
 
-### [GetSize](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L30C2-L30C2)
+### [GetSize](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L30C2-L30C2)
 The Pokevial's size is stored in the lower four bits of `gSaveblock1->pokevialData`. GetSize returns the size of the Pokevial.
 
-### [SizeDown](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L60)
+### [SizeDown](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L60)
 This is used to decrease the size of the Pokevial. The size of the Pokévial will never be less than `VIAL_MIN_SIZE`. If the current number of doses is greater than the size of the Pokevial, the number of doses is reduced to match the size of the Pokevial.
 
 This can be used by developers to modify the difficulty of a specific portion of the game, r punish the player for failing to complete a task.
 
-### [SizeUp](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L35)
+### [SizeUp](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L35)
 This is used to increase the size of the Pokevial. The size of the Pokévial will never be greater than `VIAL_MAX_SIZE`. 
 
 This can be used by developers to reward the player for completing a quest or winning a difficult battle.
 
-## [Refill](https://github.com/PokemonSanFran/pokeemerald-fork/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L88)
+## [Refill](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L88)
 Increases the current number of doses to match the current size of the Pokevial. 
 
 This automatically occurs when `HealPlayerParty`, which is the scripting command that is used to heal the player's party (both in and out of a Pokemon Center).
