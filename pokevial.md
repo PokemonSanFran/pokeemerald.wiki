@@ -127,7 +127,7 @@ This automatically occurs when `HealPlayerParty`, which is the scripting command
 
 **`pokevial REFILL`**: Refills the Pokevial, returns the success status, but does not store it anywhere.
 
-**`pokevial`** The master macro for interacting with the Pokevial. It takes three arguments, mode, aspect, and amount, but the latter twe optional.
+**`pokevial`**: The master macro for interacting with the Pokevial. It takes three arguments, mode, aspect, and amount, but the latter two optional.
 
 ### `pokevial` Arguments
 
@@ -157,11 +157,8 @@ This automatically occurs when `HealPlayerParty`, which is the scripting command
 * **`pokevial VIAL_ADD,VIAL_DOSE,7`**: Increase the current number of doses by 7.
 * **`pokevial VIAL_DECREASE,VIAL_SIZE,12`**: Decrease the size of the vial by 12. 
 
-## Initialize / GetData / SetData
+## Initialize / GetVial / GetDose
 When `pokeemerald`'s save data is first initalized, the size of the Pokévial is set to 0. This means the vial cannot hold any doses, making the unusable. When the Pokévial is interacted with in any way and it is detected to have a size of 0, the vial size and the number of doses are set to `VIAL_MIN_SIZE`.
-
-`GetData` retrieves the entirety of `pokevialData` from the saveblock.
-`SetData` writes the entirety of `pokevialData to the saveblock.
 
 These functions do not need to be called by the developer, and automatically run as a part of other functions.
 
