@@ -25,6 +25,11 @@ Developers can control the number of doses or the size of the Pokevial, (up to 1
 
 The Pokévial is refilled when the player heals their full party (either at a Pokemon Center or a rest stop).
 
+## Dose Indicator
+<img alt="Image of a vial that is 50% filled" src"" width=480 height=320><img alt="Image of a vial that is 75% filled" src"" width=480 height=32>
+
+The item icon in the bag shows a visual indicator of the current number of doses, relative to the size of the Pokévial.
+
 # Installation
 These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), have a basic understanding of C, and are familiar with using the in-game scripting language. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
 
@@ -39,16 +44,16 @@ git pull psf pokevial # This pulls in the unbound-quest-menu feature branch
 
 ## Manual merge
 If your project is:
-* Too far behind pokeemerald
-* Using a different base (pokeemerald-expansion
+* Too far behind `pokeemerald`
+* Using a different base (pokeemerald-expansion or pokefirered)
 * Some other reason that I can't think of
 
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/pokevial/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
 
 # Warnings
 ## Saveblock1 space
-This item consumes 8 bytes of space in `gSaveblock1`. 4 bytes for doses, and 4 bytes the Pokévial size. 15 is the largest value stored in 4 bytes, which means the Pokévial is limited to 15 doses. In theory, a developer could increase this size by increasing the size of `gSaveBlock1Ptr->pokevial` to u16 or u32. This would require manually redefining `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE`.
-
+This item's memory consumes 8 bytes of space in `gSaveblock1`. 4 bytes for doses, and 4 bytes the Pokévial size. 15 is the largest value stored in 4 bytes, which means the Pokévial is limited to 15 doses. 
+In theory, a developer could increase this size by either removing the bitfield delcaration on the members of `gSaveBlock1Ptr->pokevial`, or by increasing them from u8 to u16 or u32. This would also require manually redefining `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE`.
 Conversely, a developer could decrease the size to a single byte by only storing a single dose - either the player can or cannot use the Pokévial.
 
 # Usage
@@ -59,10 +64,12 @@ Conversely, a developer could decrease the size to a single byte by only storing
 The player can use the Pokévial for as many doses as they currently have. The maximum number of doses is determined by the size of the Pokevial. The number of doses can be refilled.
 
 ### [GetDose](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L25)
-Doses are stored in the upper four bits of `gSaveBlock1Ptr->pokevialData`. GetDose returns the current number of doses.
+Doses are stored in `gSaveBlock1Ptr->pokevial.Dose`. GetDose returns the current number of doses.
 
 ### [DoseDown](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L76C10-L76C10)
-This is used to decrease the current number of doses. The current number of doses will never equal less than 0. One dose is automatically consumed every time player successfully uses the Pokévial. This can be changed by changing the value of [`VIAL_STANDARD_DOSE`](). 
+This is used to decrease the current number of doses. The current number of doses will never equal less than 0. One dose is automatically consumed every time player successfully uses the Pokévial. This can be changed by changing the value of [`VIAL_STANDARD_DOSE`](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/include/constants/pokevial.h#L30).
+
+This can be used as a smaller punishment for players.
 
 ### [DoseUp](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L47)
 This is used to increase the current number of doses. If the player's current number of doses + X would be greater than the Pokevial's current size, the player will be left with a number of doses equal to the current size. 
@@ -73,15 +80,15 @@ This can be used to help the player through a difficult dungeon or stretch of Tr
 The size of the Pokévial limits the maximum number of doses that a player has at any given point in time. The size can be changed by the developer.
 
 ### [GetSize](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L30C2-L30C2)
-The Pokevial's size is stored in the lower four bits of `gSaveblock1->pokevialData`. GetSize returns the size of the Pokevial.
+Size is are stored in `gSaveBlock1Ptr->pokevial.Size`. GetSize returns the current size of the Pokévial.
 
 ### [SizeDown](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L60)
-This is used to decrease the size of the Pokevial. The size of the Pokévial will never be less than `VIAL_MIN_SIZE`. If the current number of doses is greater than the size of the Pokevial, the number of doses is reduced to match the size of the Pokevial.
+This is used to decrease the size of the Pokevial. The size of the Pokévial will never be less than [`VIAL_MIN_SIZE`](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/include/constants/pokevial.h#L31C7-L31C7). If the current number of doses is greater than the size of the Pokevial, the number of doses is reduced to match the size of the Pokevial.
 
-This can be used by developers to modify the difficulty of a specific portion of the game, r punish the player for failing to complete a task.
+This can be used by developers to modify the difficulty of a specific portion of the game, or punish the player for failing to complete a task.
 
 ### [SizeUp](https://github.com/PokemonSanFran/pokeemerald/blob/020003fcf36a2b5094f2bde820ea1cc6f9a178cb/src/pokevial.c#L35)
-This is used to increase the size of the Pokevial. The size of the Pokévial will never be greater than `VIAL_MAX_SIZE`. 
+This is used to increase the size of the Pokevial. The size of the Pokévial will never be greater than [`VIAL_MAX_SIZE`](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/include/constants/pokevial.h#L32).
 
 This can be used by developers to reward the player for completing a quest or winning a difficult battle.
 
@@ -90,7 +97,7 @@ Increases the current number of doses to match the current size of the Pokevial.
 
 This automatically occurs when `HealPlayerParty`, which is the scripting command that is used to heal the player's party (both in and out of a Pokemon Center).
 
-## Scripting Macros
+## [Scripting Macros](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/asm/macros/event.inc#L1943)
 **`pokevialgetdose`**: Returns the current number of doses and stores it in `VAR_0x8006`.
 
 **`specialvar X,PokevialGetDose`**: Returns the current number of doses and stores it in the location `X` specified by the developer, such as `VAR_0x8005`.
@@ -157,14 +164,14 @@ This automatically occurs when `HealPlayerParty`, which is the scripting command
 * **`pokevial VIAL_ADD,VIAL_DOSE,7`**: Increase the current number of doses by 7.
 * **`pokevial VIAL_DECREASE,VIAL_SIZE,12`**: Decrease the size of the vial by 12. 
 
-## Initialize / GetVial / GetDose
-When `pokeemerald`'s save data is first initalized, the size of the Pokévial is set to 0. This means the vial cannot hold any doses, making the unusable. When the Pokévial is interacted with in any way and it is detected to have a size of 0, the vial size and the number of doses are set to `VIAL_MIN_SIZE`.
+## [Initialize](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/src/pokevial.c#L11)
+When `pokeemerald`'s save data is first initalized, the size of the Pokévial is set to 0. This means the vial cannot hold any doses, making it unusable. When the Pokévial is interacted with (loading the item icon, refilling, using the item) and size is 0, the vial size and the number of doses are set to `VIAL_MIN_SIZE`.
 
-These functions do not need to be called by the developer, and automatically run as a part of other functions.
-
+## [GetDoseIcon](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/src/pokevial.c#L97)
+When the game loads the item icon for the Pokévial, (doses / size) is used to dynamically load a different icon for the Pokévial. This is a percentage, and so 1 dose in a 2 size vial will look the same as 4 doses in a 8 size vial. Developers can make this absolute instead of relative by modiyfying [`PokevialGetVialPercent`](https://github.com/PokemonSanFran/pokeemerald/blob/dbb0fb10a82267d3d99cbc4a5d5c0151df4478a8/src/pokevial.c#L82) to return dose directly. `VIAL_NUM_STATES`, and `pokevialIconIndex` will need to be updated to support `VIAL_MAX_SIZE` number of states.
 
 # Known Issues
-This isn't an issue, but I would love to figure out how to write a macro that automatically adjusts the values of `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE` based on the size of the `pokevialData` member.
+This isn't an issue, but I would love to figure out how to write a macro that automatically adjusts the values of `VIAL_DOSE_MASK`, `VIAL_SIZE_MASK`, and `VIAL_MAX_SIZE` based on the size of the `Pokevial` member.
 
 # Support
 ## Frequently Asked Questions (FAQ)
@@ -187,7 +194,8 @@ We are currently not taking any donations, so please donate to some of our favor
 * Provided the Pokévial sprite for use
 
 ## [Karathan#1337](https://github.com/SBird1337/)
-* Refactored `Task_PokevialLoop`
+* Refactored `Task_PokevialLoop`, 
+* Suggested use of bitfields and converting `pokevial` into a struct for increased reability and use of use
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
