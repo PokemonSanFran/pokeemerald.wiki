@@ -2,7 +2,6 @@
 I do not suggest that anybody use this yet.
 I have opened https://github.com/rh-hideout/pokeemerald-expansion/pull/3256 , and I expect suggestions to come from that PR. I will apply those suggestions to this branch, and then remove this warning.
 ---
-
 ![Vs. Seeker Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/1e844f68-09e1-481d-acdd-66ab1a6ec3e5)
 
 # Introduction
@@ -13,6 +12,8 @@ This is a port of the Vs. Seeker from Pokémon FireRed/LeafGreen for use in deco
 **Thank you very much** to Jaizu who originally wrote this implementation. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#contributions)
 
 # Features
+![May using the Vs. Seeker and getting three different responses](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6cc7065b-8a0e-4feb-836a-38a25bba620f)
+
 When the Vs. Seeker is used, the Trainers currently visible to the player will indicate one of three states:
 
 ## Ready For Rematch
