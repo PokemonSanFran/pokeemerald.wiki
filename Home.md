@@ -5,7 +5,7 @@
 
 This is a recreation of [Unbound](https://www.pokecommunity.com/showthread.php?t=382178)'s Quest Menu to use in decomp projects. ghoulslash's [Quest Menu](https://www.pokecommunity.com/showthread.php?t=434462) was used as a base and was modified to mimic Unbound's variant.
 ***
-[![Pokévial Header](https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/48c847d9-71c0-4f52-869b-6beceaa9ab55)](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)
+[![Pokévial Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/03cdd3e2-da6d-4aa5-8699-78e708e7a45f)](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial)
 
 ![Demo of Pokévial Features](https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/8afcca9d-682b-4ab0-bfc0-85bd2cdc7b18)
 
