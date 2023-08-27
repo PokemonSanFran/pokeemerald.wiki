@@ -28,8 +28,8 @@ These instructions assume that you can build [pokeemerald](https://github.com/pr
 From the root directory of your project, run the following commands in your terminal program of choice:
 
 ```bash
-git remote add psf https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
-git pull psf vs_seeker #This pulls in the vs_seeker feature branch
+git remote add psf_emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
+git pull psf_emerald vs_seeker #This pulls in the vs_seeker feature branch
 ```
 
 ## Manual merge
@@ -38,22 +38,24 @@ If your project is:
 * Using a different base (pokeemerald-expansion)
 * Some other reason that I can't think of
 
-You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/pret/pokeemerald/compare/master...PokemonSanFran:pokeemerald-fork:vs_seeker) as a guide. You will need to manually edit or create each of these files in your own project to properly recreate the feature.
+You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/pret/pokeemerald/compare/master...PokemonSanFran:pokeemerald:vs_seeker) as a guide. You will need to manually edit or create each of these files in your own project to properly recreate the feature.
 
 ## Warnings
 ## Match Call Disabled
 pokeemerald already has a system for rematches, called [Match Call](https://bulbapedia.bulbagarden.net/wiki/Pok%C3%A9Nav#Match_Call). Having the two enabled at the same time would result in a user experience where Match Call and the Vs. Seeker would turn on and off the rematch state of Trainers independently of each other.
 
-To fix this, Match Call's ability to toggle the rematch state of a Trainer has been disabled. This is further discussed in [Match Call Changes](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#match_call_changes).
+To fix this, when the player acquires the Vs. Seeker, the following changes occur.
+* `UpdateRandomTrainerRematches` no longer runs when the player loads a new map. This means Trainers will never try to rematch outside of use of the Vs. Seeker.
+* `IncrementRematchStepCounter` will no longer increment when the player walks, meaning only the Vs. Seeker's steps will count.
 
 ## Animation Changes
-Fire Red and LeafGreen show custom aniamtions for both the use and response of the VS Seeker. Those animations do not exist in Emerald, and this branch has been adapated as such. Developers can restore those animations, which is covered in [restoring animations](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#restoring_animations).
+Fire Red and LeafGreen show custom animations for both the use and response of the Vs. Seeker. Those animations do not exist in Emerald, and this branch has been adapated as such. Developers can restore those animations, which is covered in [restoring animations](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#restoring_animations).
 
 ### May / Brendan
 ![Gif of Red using the VS Seeker in FRLG]()
 ![Gif of May using a Field Move in Emerald]()
 
-The VS Seeker animation has been replaced with the Field Move animation.
+The Vs. Seeker animation has been replaced with the Field Move animation.
 
 ### Trainers
 ![Gif of Trainer using raising their hand and jumping FRLG]()
@@ -63,7 +65,7 @@ Trainers who are ready to rematch do not raise their hand and jump in place, but
 
 # Functionality
 ## Charge Battery
-Once the player recieves the Vs. Seeker, `gSaveBlock1Ptr->trainerRematchStepCounter` increases by 1 everytime the player takes a step, until it equals `VSSEEKER_RECHARGE_STEPS` (which is default 100).
+Once the player recieves the Vs. Seeker,  the top half of `gSaveBlock1Ptr->trainerRematchStepCounter` increases by 1 everytime the player takes a step, until it equals `VSSEEKER_RECHARGE_STEPS` (which is default 100).
 
 The Vs. Seeker cannot be used until the Vs. Seeker is charged, and attempting to do so will return an error message.
 
@@ -82,7 +84,7 @@ If the Vs. Seeker is charged and used in a [valid location](https://github.com/P
 This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
 
 ### Gym Leader Rematches 
-#### [`src/vs_seeker.c`]
+#### [`src/vs_seeker.c`]()
 Emerald's Match Call supports Gym Leader rematches, but Fire Red / Leaf Green's VS Seeker does not.
 
 To enable these rematches, the Vs. Seeker will function inside Gyms. Gym Leaders will respond as regular Trainers do.
@@ -126,21 +128,22 @@ Some Trainers that can be rematched have several different teams that increase i
 5. delivers the Sapphire to Celio (`FLAG_SYS_CAN_LINK_WITH_RS`)
 
 **Emerald**: 
-1. gets the Vs. Seeker (`FLAG_GOT_VS_SEEKER`)
-2. visits Lavaridge Town for the first time (`FLAG_VISITED_LAVARIDGE_TOWN`)
-3. visits Fortree City for the first time (`FLAG_VISITED_FORTREE_CITY`)
-4. becomes the Pokemon League Champion for the first time (`FLAG_SYS_GAME_CLEAR`)
-5. defeats Steven in Meteor Falls (`FLAG_DEFEATED_METEOR_FALLS_STEVEN`)
+1. visits Lavaridge Town for the first time (`FLAG_VISITED_LAVARIDGE_TOWN`)
+2. visits Fortree City for the first time (`FLAG_VISITED_FORTREE_CITY`)
+3. becomes the Pokemon League Champion for the first time (`FLAG_SYS_GAME_CLEAR`)
+4. defeats Steven in Meteor Falls (`FLAG_DEFEATED_METEOR_FALLS_STEVEN`)
 
 # Developer Functionality
 
-## Modifying Trainers
-TODO : Change from sVsSeekerData to gRematchTable
+## Trainers
+#### [`src/battle_setup.c`]()
+The Vs. Seeker and Match Call use the same table for rematches, `gRematchTable`.
 
-## Match Call Changes
-* `IsTrainerReadyForRematch` and `ShouldTryRematchBattle` have been commented out and replaced with Vs. Seeker variants. They are still found in `src/battle_setup.c`.
-* `IncrementRematchStepCounter` normally increases the step counter every step if the player has five badges, and is used to judge if a Match Call Trainer wants a rematch. The step counter is no longer relevant to a Trainer's rematch state, so it has been disabled.
-* `TryUpdateRandomTrainerRematches` no longer runs when transitionning to a new map, meaning that a Trainer's rematch state will only be toggled via the Vs. Seeker.
+##### Adding new Trainers
+Each row in the table starts with a rematch constant, defined in [`include/gym_leader_rematch.h`](). Each TrainerId (defined in [`include/constants/opponents.h`]() ) is then placed in the `REMATCH` macro. Each Trainer has four rematch variants. The final member of the row is the `MAP_NUM` that the Trainer is found on.
+
+##### Change existing Trainers
+This can be done by either changing the constant to point to a different Trainer in `gRematchTable`, or directly modifiing a Trainer's party in [`src/data/trainer_parties.h`]().
 
 ## Restoring Animations
 ![Red using Vs. Seeker and Trainers jumping in response]()
@@ -175,13 +178,14 @@ The Vs. Seeker animation for protagaonists requires its own sprite sheet, arrang
 
 ### Trainers
 ![Trainer Sprite Sheet with raised hand and jump animation]()
-To give a specific NPC the raise hand and jump aniamtion, their  spritesheet must be modified to include states those states. 
+To give a specific NPC the raise hand and jump animation, their spritesheet must be modified to include states those states. 
 
 For each NPC, in `GetRunningBehaviorFromGraphicsId`, the applicable NPC's switch case will need to be changed from `MOVEMENT_TYPE_ROTATE_CLOCKWISE`.
 
 In this example, the Beauty has been given the new animation.
 
 ```diff
+
     switch (graphicsId)
     {
         case OBJ_EVENT_GFX_TUBER_M:
