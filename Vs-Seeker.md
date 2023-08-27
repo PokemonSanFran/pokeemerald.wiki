@@ -1,4 +1,7 @@
-# if you are reading this, this branch is not ready for public consumption and I would not reccomend merging it at this time
+# WARNING BEFORE YOU MERGE
+I do not suggest that anybody use this yet.
+I have opened https://github.com/rh-hideout/pokeemerald-expansion/pull/3256 , and I expect suggestions to come from that PR. I will apply those suggestions to this branch, and then remove this warning.
+---
 
 ![Vs. Seeker Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/1e844f68-09e1-481d-acdd-66ab1a6ec3e5)
 
