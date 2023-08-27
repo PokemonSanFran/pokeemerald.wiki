@@ -1,4 +1,5 @@
-![Pokévial Header](https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/48c847d9-71c0-4f52-869b-6beceaa9ab55)
+![Pokévial Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/03cdd3e2-da6d-4aa5-8699-78e708e7a45f)
+
 
 # Introduction
 <img alt="Demo of Pokévial Features" src="https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/8afcca9d-682b-4ab0-bfc0-85bd2cdc7b18" width=480 height=320>
