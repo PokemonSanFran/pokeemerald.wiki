@@ -5,7 +5,7 @@
 # Introduction
 ![Demo of Brendan opening the bag, using the VS Seeker and getting responses](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/45095a77-946d-43bf-b91c-cf6829c6f3e4)
 
-This is a port of the Vs. Seeker from Pokémon Fire Red/LeafGreen for use in decomp projects.
+This is a port of the Vs. Seeker from Pokémon FireRed/LeafGreen for use in decomp projects.
 
 **Thank you very much** to Jaizu who originally wrote this implementation. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#contributions)
 
@@ -13,7 +13,7 @@ This is a port of the Vs. Seeker from Pokémon Fire Red/LeafGreen for use in dec
 When the Vs. Seeker is used, the Trainers currently visible to the player will indicate one of three states:
 
 ## Ready For Rematch
-This Trainer is ready for a rematch! Talking to them will statt another battle. These trainers will show a !! over the heads and begin to spin in place.
+This Trainer is ready for a rematch! Talking to them will start another battle. These trainers will show a !! over the heads and begin to spin in place. 
 
 ## Undefeated
 This Trainer has not been defeated for the first time. These trainers will show a ! over their head.
@@ -59,7 +59,7 @@ The Vs. Seeker animation has been replaced with the Field Move animation.
 
 ### Trainers
 ![Gif of Red using the VS Seeker in FRLG](https://archives.bulbagarden.net/media/upload/7/70/Vs_Seeker_demonstration_FRLG.png)
-![Gif of Trainer spinning in place in Dppt](https://raw.githubusercontent.com/zalog/placeholder-loading/master/docs/imgs/placeholder-loading-demo-1.gif)
+![Gif of Trainer spinning in place in DPPt](https://github.com/rh-hideout/pokeemerald-expansion/assets/77138753/98c9123f-9706-436d-b8b0-13deda71927a)
 
 Trainers who are ready to rematch do not raise their hand and jump in place, but instead will spin in place like they do in the Sinnoh games (Diamond, Pearl, Platinum, Brilliant Diamond, Shining Pearl).
 
@@ -72,13 +72,18 @@ The Vs. Seeker cannot be used until the Vs. Seeker is charged, and attempting to
 ![Gif of the user trying to use the Vs. Seeker when the battery is not fully charged.](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/30252220-ca65-4cbf-8f7a-0d744886b865)
 
 > The battery isn't charged enough.
-
 > No. of steps required to fully
-
 > charge the battery: N
 
 ## Usage
 If the Vs. Seeker is charged and used in a [valid location](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/#valid_locations), the Trainers that are on screen will indicate their state Talking to the Trainers that have a [valid battle state](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#features), will begin a rematch battle against them. The [difficulty level](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#rematch-difficulty) will depend on the player's progress throughout the game.
+
+## Rematch State
+Trainers that are Ready for Rematch will engage the player so long as the lower half of `gSaveBlock1Ptr->trainerRematchStepCounter` is less than `VSSEEKER_RECHARGE_STEPS`. 
+
+This increments for every step that is taken after the Vs. Seeker is used, and when it reaches `VSSEEKER_RECHARGE_STEPS`, the rematch state for these Trainers is reset.
+
+When the player loads a new map, all reset states for all Traienrs are reset by `MapResetTrainerRematches`.
 
 ## Functional Changes from Fire Red
 This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
@@ -133,16 +138,23 @@ Some Trainers that can be rematched have several different teams that increase i
 3. becomes the Pokemon League Champion for the first time (`FLAG_SYS_GAME_CLEAR`)
 4. defeats Steven in Meteor Falls (`FLAG_DEFEATED_METEOR_FALLS_STEVEN`)
 
+When engaging a Trainer, the player's progress is calculated, and a rematch Trainer is assigned based on that progress. If the player has not defeated the Trainer prior to that, the player will battle the first unmatched Trainer in the list.
+
+##### Example
+`[REMATCH_ROSE] = REMATCH(TRAINER_ROSE_1, TRAINER_ROSE_2, TRAINER_ROSE_3, TRAINER_ROSE_4, TRAINER_ROSE_5, ROUTE118),`
+
+If the player has visited Lavaridge Town and Fortree City, the player is eligible to battle `TRAINER_ROSE_3`. The player has not yet defeated `TRAINER_ROSE_2`, and so the player will battle `TRAINER_ROSE_2`.
+
 # Developer Functionality
 
 ## Trainers
-#### [`src/battle_setup.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/battle_setup.c#L261)
+### [`src/battle_setup.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/battle_setup.c#L261)
 The Vs. Seeker and Match Call use the same table for rematches, `gRematchTable`.
 
-##### Adding new Trainers
+#### Adding new Trainers
 Each row in the table starts with a rematch constant, defined in [`include/gym_leader_rematch.h`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/include/gym_leader_rematch.h#L4). Each TrainerId (defined in [`include/constants/opponents.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/include/constants/opponents.h)) is then placed in the `REMATCH` macro. Each Trainer has four rematch variants. The final member of the row is the `MAP_NUM` that the Trainer is found on.
 
-##### Change existing Trainers
+#### Change existing Trainers
 This can be done by either changing the constant to point to a different Trainer in `gRematchTable`, or directly modifiing a Trainer's party in [`src/data/trainer_parties.h`](https://github.com/PokemonSanFran/pokeemerald/blob/fce97dc39798c9294374490f043375f2037d9c1c/src/data/trainer_parties.h#L4).
 
 ## Restoring Animations
@@ -188,7 +200,6 @@ For each NPC, in `GetRunningBehaviorFromGraphicsId`, the applicable NPC's switch
 In this example, the Beauty has been given the new animation.
 
 ```diff
-
     switch (graphicsId)
     {
         case OBJ_EVENT_GFX_TUBER_M:
