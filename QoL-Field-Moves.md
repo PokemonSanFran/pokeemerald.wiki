@@ -1,0 +1,123 @@
+![QoL Field Moves Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5998c9b1-dae5-44f1-983e-57833f474219)
+
+# Introduction
+<img alt="Demo of QoL Field Moves Features" src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829337-823b5832-cfe9-43d3-b463-4d10c15d9244.gif" width=480 height=320>
+
+This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convinent.
+
+This is a combination of the features ["Surfboard instead of HM Surf"](https://www.pokecommunity.com/showpost.php?p=10407444) by Pyredrid, and ["HM Items"](https://www.pokecommunity.com/showpost.php?p=10386496) by NobodySociety.
+
+**Thank you very much** to Archie for their contribution. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/qol-field-moves#contributors)
+
+# Features 
+
+## Relevant Field Moves
+This branch provides the following functionality for the following moves: Cut, Fly, Surf, Strength, Flash, Rock Smash, Waterfall, Dive, Teleport, and Sweet Scent. This branch does not support Milk Drink, Soft-Boiled, Milk Drink, or Secret Power.
+
+## Tools
+<img alt="Gif of the player using the Sweet Scent Tool from the bag and a registered Key Item." src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829331-8ed0c51f-e481-4292-9de3-c6fdbab187d1.gif" width=480 height=320>
+
+Developers can give players items that allow them to use Field Moves without a Pokémon or the required [Gym Badge](https://bulbapedia.bulbagarden.net/wiki/Badge#HM_moves).
+
+## Can Learn
+<img alt="Gif of the player using Rock Smash without a Pokémon in the party that knows the move, but rather, a Pokémon that can learn it." src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829354-04fbfe90-6097-4b3c-8b32-586b2db3f96b.gif" width=480 height=320>
+
+Players can use Field Moves as long as a Pokémon in their party can learn that field move.
+
+## Automatic and Silent Use
+<img alt="Gif of the player using Surf automatically." src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829347-5e73d07d-ed1b-4742-bf1c-643979675c46.gif" width=480 height=320>
+
+Players do not need to interact with overworld objects or metatiles to activate Field Moves - they will automatically execute when relevant. Once a field move has been used, the game will not display a message for each subsequent use until the player leaves a dungeon.
+
+# Installation
+These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), have a basic understanding of C, and are familiar with using the in-game scripting language. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
+
+## git merge (recommended)
+
+From the root directory of your project, run the following commands in your terminal program of choice:
+
+```bash
+git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
+git pull psf qol_field_moves # This pulls in the QoL Field Moves feature branch
+```
+
+## Manual merge
+If your project is:
+* Too far behind `pokeemerald`
+* Using a different base (pokeemerald-expansion or pokefirered)
+* Some other reason that I can't think of
+
+You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/qol_field_moves/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
+
+# Warnings
+All of the tools are named `FIELDMOVENAME_TOOL`, and do not have a sprite associated with them. Developers should change the [name of the tools](src/data/items.h), and [assign a sprite](src/data/item_icon_table.h) to them based on the theme of their game.
+
+# Usage
+## Tools
+Tools can be used from the Bag or as a Registered Key Item. When a player has a Tool, they are able to use the associated Field move without any restrictions.
+
+## Can Learn 
+When the player meets all of the requirements when interacting with a field obstacle, the game will allow the player to use the relevant field move.
+1. Player meets the specific requirement for that obstacle, such as facing water, or standing in a dark cave.
+2. Player has a Pokémon in their party that can learn the field move via one of the following methods
+    * its associated Technical Machine or Hidden Machine in `pokeemerald`
+    * learns via Level-Up
+    * learns via Move Tutor
+
+NOTE: This does **not** show the relevant Field Move in the action list on the Pokémon Party Menu.
+
+## Automatic and Silent Use
+If a player has met the requirements for [Tools](https://github.com/PokemonSanFran/pokeemerald/qol_field_moves/) OR [Can Learn](https://github.com/PokemonSanFran/pokeemerald/qol_field_moves/), when the player approaches a relevant obstacle, the player will automatically perform them. If the player has used them more than once in a given loation, the effect will automatically start without informing the player first.
+
+### Examples
+
+Field Move | Can Learn | Tool | Automatic
+-- | -- | -- | --
+Cut | ![move_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/3892457f-f20a-4edf-a35a-e5eb6d2d45e4) | ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) | ![automatic_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/823b5832-cfe9-43d3-b463-4d10c15d9244)
+Fly | n/a | ![tool_fly](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/98547a21-d7a0-482a-8cbe-dff7801862f3) | n/a
+Surf | ![move_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2c152bf0-ee9a-4f8c-be8a-e4c957b64df9) | ![tool_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8f6910ba-d717-4f9e-a4f3-5c5ef165608e) | ![automatic_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5e73d07d-ed1b-4742-bf1c-643979675c46)
+Strength | ![move_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cdbc00b-b24b-4dfc-a162-bf72370d6806) | ![tool_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/a3c69dc7-582a-4e31-938b-ddf3452b3541) | ![automatic_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/929f2ba7-7962-4864-bb8e-57348b7900fd)
+Flash | ![move_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8b0b8500-5eea-43df-b96b-839a67c22779) | ![tool_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/cd5df600-f574-46c0-9c3e-9bd31224ac4e) | ![automatic_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/d2226388-3d53-4027-a2d2-9d4ad9237f62)
+Rock Smash | ![move_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/04fbfe90-6097-4b3c-8b32-586b2db3f96b) | ![tool_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/21d2083f-656e-4b3f-a650-983774698964) | ![automatic_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/99d2763d-4e2d-4cfd-b67a-ed491a92f5ea)
+Waterfall | ![move_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b0eb9003-9e23-4786-9771-d879f7eeded8) | ![tool_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b47f0fe4-d66b-4456-b803-ea1d5614b8d9) | n/a
+Dive | ![move_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0e6c4a13-6952-46c2-9428-f78cc5bfa41b) | ![tool_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/e685a5c7-e198-4177-84c2-716b95ba3037) | n/a
+Sweet Scent | n/a | ![tool_sweetscent](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8ed0c51f-e481-4292-9de3-c6fdbab187d1) | n/a
+Teleport | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
+
+# Known Issues
+I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add a Tool and 
+
+# Support
+## Frequently Asked Questions (FAQ)
+n/a
+
+## Other Questions
+If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [pokeemerald channel of the pret Discord server](https://discord.gg/yG8zpMVr8x). You can tag `pkmnsnfrn` and we will try to help if we can.
+
+# Donations
+If you got some use out of this feature, please consider donating. 
+We are currently not taking any donations, so please donate to some of our favorite charities.
+
+* [Centre for Effective Altruism USA Inc.](https://www.charitynavigator.org/ein/471988398)
+* [Doctors Without Borders, USA](https://www.charitynavigator.org/ein/133433452)
+* [The Climate Reality Project](https://www.charitynavigator.org/ein/870745629)
+* [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
+
+# Contributors 
+## [Pyredrid](https://github.com/Pyredrid)
+* Created the original ["Surfboard instead of HM Surf"](https://www.pokecommunity.com/showpost.php?p=10407444)
+
+## [NobodySociety](https://github.com/NobodySociety/)
+* Created the original ["HM Items"](https://www.pokecommunity.com/showpost.php?p=10386496)
+
+## [archie#5000](https://www.youtube.com/channel/UCVVxdZT8jgRHNhmde63G77Q)
+* Helped give a code review of the feature
+
+# CHANGELOG 
+All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## Unreleased
+n/a
+
+## [1.0.1] - XXXX-XX-XX
+### Fixed
