@@ -72,7 +72,7 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 
 ## Examples
 
-[Field Move](https://bulbapedia.bulbagarden.net/wiki/Field_move)┬á| [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1) | [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) | [Automatic](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#automatic-and-silent-use-1)
+[Field Move](https://bulbapedia.bulbagarden.net/wiki/Field_move) | [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1) | [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) | [Automatic](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#automatic-and-silent-use-1)
 -- | -- | -- | --
 [Cut](https://bulbapedia.bulbagarden.net/wiki/Cut_(move)) | ![move_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/3892457f-f20a-4edf-a35a-e5eb6d2d45e4) | ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) | ![automatic_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/823b5832-cfe9-43d3-b463-4d10c15d9244)
 [Fly](https://bulbapedia.bulbagarden.net/wiki/Fly_(move)) | n/a | ![tool_fly](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/98547a21-d7a0-482a-8cbe-dff7801862f3) | n/a
