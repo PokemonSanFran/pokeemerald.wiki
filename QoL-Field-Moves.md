@@ -38,7 +38,7 @@ From the root directory of your project, run the following commands in your term
 
 ```bash
 git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
-git pull psf qol_field_moves # This pulls in the QoL Field Moves feature branch
+git pull psf-emerald qol_field_moves # This pulls in the qol_field_moves feature branch
 ```
 
 ## Manual merge
