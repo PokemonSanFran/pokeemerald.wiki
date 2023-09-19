@@ -87,7 +87,7 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 
 # Known Issues
 * I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the approriate Tool and Automatic behavior.
-* `PartyHasMonLearnsKnowsFieldMove` takes the HM or TM constant as an input, instead of the move itself. If different moves have been asssigned to those machines, then it will not appropriately check the move.
+* [`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been asssigned to those machines, then it will not appropriately check the move.
 
 # Support
 ## Frequently Asked Questions (FAQ)
