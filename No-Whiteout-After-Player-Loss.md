@@ -15,8 +15,8 @@ These instructions assume that you can build [pokeemerald](https://github.com/pr
 From the root directory of your project, run the following commands in your terminal program of choice:
 
 ```bash
-git remote add psf https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
-git pull psf no-whiteout #This pulls in the no-whiteout feature branch
+git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
+git pull psf-emerald no-whiteout #This pulls in the no-whiteout feature branch
 ```
 ## Manual merge
 If your project is:
