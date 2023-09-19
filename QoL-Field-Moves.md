@@ -12,7 +12,7 @@ This is a combination of the features ["Surfboard instead of HM Surf"](https://w
 # Features 
 
 ## Relevant Field Moves
-This branch provides the following functionality for the following moves: Cut, Fly, Surf, Strength, Flash, Rock Smash, Waterfall, Dive, Teleport, and Sweet Scent. This branch does not support Milk Drink, Soft-Boiled, Milk Drink, or Secret Power.
+This branch provides the following functionality for the following moves: [Cut](https://bulbapedia.bulbagarden.net/wiki/Cut_(move)), [Fly](https://bulbapedia.bulbagarden.net/wiki/Fly_(move)), [Surf](https://bulbapedia.bulbagarden.net/wiki/Surf_(move)), [Strength](https://bulbapedia.bulbagarden.net/wiki/Strength_(move)), [Flash](https://bulbapedia.bulbagarden.net/wiki/Flash_(move)), [Rock Smash](https://bulbapedia.bulbagarden.net/wiki/Rock_Smash_(move)), [Waterfall](https://bulbapedia.bulbagarden.net/wiki/Waterfall_(move)), [Dive](https://bulbapedia.bulbagarden.net/wiki/Dive_(move)), [Teleport](https://bulbapedia.bulbagarden.net/wiki/Teleport_(move)), and [Sweet Scent](https://bulbapedia.bulbagarden.net/wiki/Sweet_Scent_(move)). This branch does not support [Milk Drink](https://bulbapedia.bulbagarden.net/wiki/Milk_Drink_(move)), [Soft-Boiled](https://bulbapedia.bulbagarden.net/wiki/Soft-Boiled_(move)), or [Secret Power](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#known-issues).
 
 ## Tools
 <img alt="Gif of the player using the Sweet Scent Tool from the bag and a registered Key Item." src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829331-8ed0c51f-e481-4292-9de3-c6fdbab187d1.gif" width=480 height=320>
@@ -50,7 +50,7 @@ If your project is:
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/qol_field_moves/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
 
 # Warnings
-* All of the tools are named `FIELDMOVENAME_TOOL`, and do not have a sprite associated with them. Developers should change the [name of the tools](src/data/items.h), and [assign a sprite](src/data/item_icon_table.h) to them based on the theme of their game.
+* All of the tools are named `FIELDMOVENAME_TOOL`, and do not have a sprite associated with them. Developers should change the [name of the tools](https://github.com/pret/pokeemerald/blob/master/src/data/items.h), and [assign a sprite](https://github.com/pret/pokeemerald/blob/master/src/data/item_icon_table.h) to them based on the theme of their game.
 * One variable and four flags are consumed for this feature.
 
 # Usage
@@ -68,25 +68,26 @@ When the player meets all of the requirements when interacting with a field obst
 NOTE: This does **not** show the relevant Field Move in the action list on the Pokémon Party Menu.
 
 ## Automatic and Silent Use
-If a player has met the requirements for [Tools](https://github.com/PokemonSanFran/pokeemerald/qol_field_moves/) OR [Can Learn](https://github.com/PokemonSanFran/pokeemerald/qol_field_moves/), when the player approaches a relevant obstacle, the player will automatically perform them. If the player has used them more than once in a given loation, the effect will automatically start without informing the player first.
+If a player has met the requirements for [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) OR [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1), when the player approaches a relevant obstacle, the player will automatically perform them. If the player has used them more than once in a given loation, the effect will automatically start without informing the player first.
 
 ## Examples
 
-Field Move | Can Learn | Tool | Automatic
+[Field Move](https://bulbapedia.bulbagarden.net/wiki/Field_move)┬á| [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1) | [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) | [Automatic](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#automatic-and-silent-use-1)
 -- | -- | -- | --
-Cut | ![move_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/3892457f-f20a-4edf-a35a-e5eb6d2d45e4) | ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) | ![automatic_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/823b5832-cfe9-43d3-b463-4d10c15d9244)
-Fly | n/a | ![tool_fly](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/98547a21-d7a0-482a-8cbe-dff7801862f3) | n/a
-Surf | ![move_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2c152bf0-ee9a-4f8c-be8a-e4c957b64df9) | ![tool_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8f6910ba-d717-4f9e-a4f3-5c5ef165608e) | ![automatic_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5e73d07d-ed1b-4742-bf1c-643979675c46)
-Strength | ![move_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cdbc00b-b24b-4dfc-a162-bf72370d6806) | ![tool_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/a3c69dc7-582a-4e31-938b-ddf3452b3541) | n/a
-Flash | ![move_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8b0b8500-5eea-43df-b96b-839a67c22779) | ![tool_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/cd5df600-f574-46c0-9c3e-9bd31224ac4e) | n/a
-Rock Smash | ![move_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/04fbfe90-6097-4b3c-8b32-586b2db3f96b) | ![tool_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/21d2083f-656e-4b3f-a650-983774698964) | ![automatic_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/99d2763d-4e2d-4cfd-b67a-ed491a92f5ea)
-Waterfall | ![move_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b0eb9003-9e23-4786-9771-d879f7eeded8) | ![tool_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b47f0fe4-d66b-4456-b803-ea1d5614b8d9) | ![automatic_waterfall](https://user-images.githubusercontent.com/77138753/268829318-b0eb9003-9e23-4786-9771-d879f7eeded8.gif)
-Dive | ![move_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0e6c4a13-6952-46c2-9428-f78cc5bfa41b) | ![tool_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/e685a5c7-e198-4177-84c2-716b95ba3037) | n/a
-Sweet Scent | n/a | ![tool_sweetscent](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8ed0c51f-e481-4292-9de3-c6fdbab187d1) | n/a
-Teleport | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
+[Cut](https://bulbapedia.bulbagarden.net/wiki/Cut_(move)) | ![move_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/3892457f-f20a-4edf-a35a-e5eb6d2d45e4) | ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) | ![automatic_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/823b5832-cfe9-43d3-b463-4d10c15d9244)
+[Fly](https://bulbapedia.bulbagarden.net/wiki/Fly_(move)) | n/a | ![tool_fly](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/98547a21-d7a0-482a-8cbe-dff7801862f3) | n/a
+[Surf](https://bulbapedia.bulbagarden.net/wiki/Surf_(move)) | ![move_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2c152bf0-ee9a-4f8c-be8a-e4c957b64df9) | ![tool_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8f6910ba-d717-4f9e-a4f3-5c5ef165608e) | ![automatic_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5e73d07d-ed1b-4742-bf1c-643979675c46)
+[Strength](https://bulbapedia.bulbagarden.net/wiki/Strength_(move)) | ![move_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cdbc00b-b24b-4dfc-a162-bf72370d6806) | ![tool_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/a3c69dc7-582a-4e31-938b-ddf3452b3541) | n/a
+[Flash](https://bulbapedia.bulbagarden.net/wiki/Flash_(move)) | ![move_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8b0b8500-5eea-43df-b96b-839a67c22779) | ![tool_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/cd5df600-f574-46c0-9c3e-9bd31224ac4e) | n/a
+[Rock Smash](https://bulbapedia.bulbagarden.net/wiki/Rock_Smash_(move)) | ![move_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/04fbfe90-6097-4b3c-8b32-586b2db3f96b) | ![tool_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/21d2083f-656e-4b3f-a650-983774698964) | ![automatic_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/99d2763d-4e2d-4cfd-b67a-ed491a92f5ea)
+[Waterfall](https://bulbapedia.bulbagarden.net/wiki/Waterfall_(move)) | ![move_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b0eb9003-9e23-4786-9771-d879f7eeded8) | ![tool_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b47f0fe4-d66b-4456-b803-ea1d5614b8d9) | ![automatic_waterfall](https://user-images.githubusercontent.com/77138753/268829318-b0eb9003-9e23-4786-9771-d879f7eeded8.gif)
+[Dive](https://bulbapedia.bulbagarden.net/wiki/Dive_(move)) | ![move_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0e6c4a13-6952-46c2-9428-f78cc5bfa41b) | ![tool_dive](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/e685a5c7-e198-4177-84c2-716b95ba3037) | n/a
+[Sweet Scent](https://bulbapedia.bulbagarden.net/wiki/Sweet_Scent_(move)) | n/a | ![tool_sweetscent](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8ed0c51f-e481-4292-9de3-c6fdbab187d1) | n/a
+[Teleport](https://bulbapedia.bulbagarden.net/wiki/Teleport_(move)) | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
 
 # Known Issues
-I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add a Tool and 
+* I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the approriate Tool and Automatic behavior.
+* `checkpartycanlearnmove` takes the HM or TM constant as an input, instead of the move itself. If different moves have been asssigned to those machines, then it will not appropriately check the move.
 
 # Support
 ## Frequently Asked Questions (FAQ)
