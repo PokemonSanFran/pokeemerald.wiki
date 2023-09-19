@@ -51,7 +51,7 @@ You can manually implement the features using [the diff between this branch and 
 
 # Warnings
 * All of the tools are named `FIELDMOVENAME_TOOL`, and do not have a sprite associated with them. Developers should change the [name of the tools](https://github.com/pret/pokeemerald/blob/master/src/data/items.h), and [assign a sprite](https://github.com/pret/pokeemerald/blob/master/src/data/item_icon_table.h) to them based on the theme of their game.
-* One variable and four flags are consumed for this feature.
+* One [variable](https://github.com/pret/pokeemerald/blob/master/include/constants/vars.h) and [four flags](https://github.com/pret/pokeemerald/blob/master/include/constants/flags.h) are consumed for this feature.
 
 # Usage
 ## Tools
