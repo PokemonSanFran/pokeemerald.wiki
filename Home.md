@@ -17,3 +17,10 @@ This branch allows developers to use the Pokévial item in their decomp projects
 ![No whiteout functionality versus regular functionality demo](https://user-images.githubusercontent.com/77138753/184756042-67682568-822d-4941-ba59-5e35f6d5cfe0.png)
 
 In many video games, it is common to have a foe that you simply cannot defeat. In Emerald, when your character whites out, you are normally transported back to the last heal location you used. This modification will allow the player to continue after losing and is designed primarily for use in cutscenes and special events.
+
+***
+[![QoL Field Moves Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cbe7b22-915a-48c2-bbbe-9ff70f53163e)](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves)
+
+![Demo of QoL Field Moves Features](https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829337-823b5832-cfe9-43d3-b463-4d10c15d9244.gif)
+
+This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convinent.
