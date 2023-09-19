@@ -90,8 +90,8 @@ These instructions assume that you can build [pokeemerald](https://github.com/pr
 From the root directory of your project, run the following commands in your terminal program of choice:
 
 ```bash
-git remote add psf https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
-git pull psf unbound-quest-menu #This pulls in the unbound-quest-menu feature branch
+git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
+git pull psf-emerald unbound-quest-menu #This pulls in the unbound-quest-menu feature branch
 ```
 
 ### pokefirered
