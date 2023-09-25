@@ -86,7 +86,7 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 [Teleport](https://bulbapedia.bulbagarden.net/wiki/Teleport_(move)) | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
 
 ## Developer Options
-These are enabled by uncommenting the relevant lines in `[include/qol_field_moves.h]`(https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h).
+These are enabled by uncommenting the relevant lines in [`include/qol_field_moves.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h).
 
 Option Name | Description | Example |
 -- | -- | -- |
