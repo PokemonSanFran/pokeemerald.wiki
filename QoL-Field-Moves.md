@@ -3,7 +3,7 @@
 # Introduction
 <img alt="Demo of QoL Field Moves Features" src="https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829337-823b5832-cfe9-43d3-b463-4d10c15d9244.gif" width=480 height=320>
 
-This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convinent.
+This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convenient.
 
 This is a combination of the features ["Surfboard instead of HM Surf"](https://www.pokecommunity.com/showpost.php?p=10407444) by Pyredrid, and ["HM Items"](https://www.pokecommunity.com/showpost.php?p=10386496) by NobodySociety.
 
@@ -68,7 +68,7 @@ When the player meets all of the requirements when interacting with a field obst
 NOTE: This does **not** show the relevant Field Move in the action list on the Pokémon Party Menu.
 
 ## Automatic and Silent Use
-If a player has met the requirements for [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) OR [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1), when the player approaches a relevant obstacle, the player will automatically perform them. If the player has used them more than once in a given loation, the effect will automatically start without informing the player first.
+If a player has met the requirements for [Tools](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#tools-1) OR [Can Learn](https://github.com/PokemonSanFran/pokeemerald/wiki/QoL-Field-Moves#can-learn-1), when the player approaches a relevant obstacle, the player will automatically perform them. If the player has used them more than once in a given location, the effect will automatically start without informing the player first.
 
 ## Examples
 
@@ -85,9 +85,13 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 [Sweet Scent](https://bulbapedia.bulbagarden.net/wiki/Sweet_Scent_(move)) | n/a | ![tool_sweetscent](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8ed0c51f-e481-4292-9de3-c6fdbab187d1) | n/a
 [Teleport](https://bulbapedia.bulbagarden.net/wiki/Teleport_(move)) | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
 
+## Developer Options
+These are enabled by uncommenting the relevant lines in include/qol_field_moves.h.
+* **`QOL_NO_MESSAGING`**: When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear. 
+
 # Known Issues
-* I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the approriate Tool and Automatic behavior.
-* [`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been asssigned to those machines, then it will not appropriately check the move.
+* I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the appropriate Tool and Automatic behavior.
+* [`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been assigned to those machines, then it will not appropriately check the move.
 
 # Support
 ## Frequently Asked Questions (FAQ)
