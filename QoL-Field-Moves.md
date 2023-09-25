@@ -77,7 +77,7 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 [Cut](https://bulbapedia.bulbagarden.net/wiki/Cut_(move)) | ![move_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/3892457f-f20a-4edf-a35a-e5eb6d2d45e4) | ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) | ![automatic_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/823b5832-cfe9-43d3-b463-4d10c15d9244)
 [Fly](https://bulbapedia.bulbagarden.net/wiki/Fly_(move)) | n/a | ![tool_fly](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/98547a21-d7a0-482a-8cbe-dff7801862f3) | n/a
 [Surf](https://bulbapedia.bulbagarden.net/wiki/Surf_(move)) | ![move_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2c152bf0-ee9a-4f8c-be8a-e4c957b64df9) | ![tool_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8f6910ba-d717-4f9e-a4f3-5c5ef165608e) | ![automatic_surf](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5e73d07d-ed1b-4742-bf1c-643979675c46)
-[Strength](https://bulbapedia.bulbagarden.net/wiki/Strength_(move)) | ![move_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cdbc00b-b24b-4dfc-a162-bf72370d6806) | ![tool_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/a3c69dc7-582a-4e31-938b-ddf3452b3541) | n/a
+[Strength](https://bulbapedia.bulbagarden.net/wiki/Strength_(move)) | ![move_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8cdbc00b-b24b-4dfc-a162-bf72370d6806) | ![tool_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/a3c69dc7-582a-4e31-938b-ddf3452b3541) | ![automatic_strength](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/49c810e8-edb4-4291-b82e-b611d143f21c)
 [Flash](https://bulbapedia.bulbagarden.net/wiki/Flash_(move)) | ![move_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/8b0b8500-5eea-43df-b96b-839a67c22779) | ![tool_flash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/cd5df600-f574-46c0-9c3e-9bd31224ac4e) | n/a
 [Rock Smash](https://bulbapedia.bulbagarden.net/wiki/Rock_Smash_(move)) | ![move_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/18a09018-6b42-45ab-831e-72d2e284a0ec) | ![tool_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/21d2083f-656e-4b3f-a650-983774698964) | ![automatic_rocksmash](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/99d2763d-4e2d-4cfd-b67a-ed491a92f5ea)
 [Waterfall](https://bulbapedia.bulbagarden.net/wiki/Waterfall_(move)) | ![move_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b0eb9003-9e23-4786-9771-d879f7eeded8) | ![tool_waterfall](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b47f0fe4-d66b-4456-b803-ea1d5614b8d9) | ![automatic_waterfall](https://user-images.githubusercontent.com/77138753/268829318-b0eb9003-9e23-4786-9771-d879f7eeded8.gif)
@@ -87,11 +87,25 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 
 ## Developer Options
 These are enabled by uncommenting the relevant lines in include/qol_field_moves.h.
-* **`QOL_NO_MESSAGING`**: When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear. 
+
+Option Name | Description | Example |
+-- | -- | -- |
+**`QOL_NO_MESSAGING`** | When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear.| ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) |
 
 # Known Issues
-* I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the appropriate Tool and Automatic behavior.
-* [`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been assigned to those machines, then it will not appropriately check the move.
+
+## Player Does Not Lock
+![Gif showing the player pushing a boulder and then walking when field controls are locked](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6cf09d76-fe39-4696-aa88-2d1297440da5)
+
+If the player holds a direction after using the Strength Tool, they will continue to walk forward, even if the controls are locked.
+
+## Secret Power
+I did not have the patience to implement [Secret Power](https://bulbapedia.bulbagarden.net/wiki/Secret_Power_(move)), but I will happily accept a PR if somebody else manages to add the appropriate Tool and Automatic behavior.
+
+## `PartyHasMonLearnsKnowsFieldMove`
+[`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been assigned to those machines, then it will not appropriately check the move.
+
+
 
 # Support
 ## Frequently Asked Questions (FAQ)
