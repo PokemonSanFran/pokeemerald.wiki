@@ -93,6 +93,7 @@ Option Name | Description | Example |
 **`QOL_NO_MESSAGING`** | When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear.| ![Gif showing the player walking up to a tree on a new map and automatically cutting it](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b6182c54-b52d-4dd6-81f6-1ed03e9111df) |
 
 # Known Issues
+I would love any and all PRs or advice to help solve these issues!
 
 ## Player Does Not Lock
 ![Gif showing the player pushing a boulder and then walking when field controls are locked](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6cf09d76-fe39-4696-aa88-2d1297440da5)
