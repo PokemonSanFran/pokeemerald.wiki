@@ -86,11 +86,11 @@ If a player has met the requirements for [Tools](https://github.com/PokemonSanFr
 [Teleport](https://bulbapedia.bulbagarden.net/wiki/Teleport_(move)) | n/a | ![tool_teleport](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/443c294d-cfa5-44cb-9802-26877c8c0d76) | n/a
 
 ## Developer Options
-These are enabled by uncommenting the relevant lines in include/qol_field_moves.h.
+These are enabled by uncommenting the relevant lines in `[include/qol_field_moves.h]`(https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h).
 
 Option Name | Description | Example |
 -- | -- | -- |
-**`QOL_NO_MESSAGING`** | When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear.| ![tool_cut](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/bb50c912-955c-4a8f-ab96-8cdc1b7d7b85) |
+**`QOL_NO_MESSAGING`** | When this is enabled, when the player uses a Field Move automatically for the first time on a map, a message or animation does not appear.| ![Gif showing the player walking up to a tree on a new map and automatically cutting it](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/b6182c54-b52d-4dd6-81f6-1ed03e9111df) |
 
 # Known Issues
 
@@ -104,8 +104,6 @@ I did not have the patience to implement [Secret Power](https://bulbapedia.bulba
 
 ## `PartyHasMonLearnsKnowsFieldMove`
 [`PartyHasMonLearnsKnowsFieldMove`](https://github.com/PokemonSanFran/pokeemerald/blob/cf97c1f02e945a0ece578c1ed57c7df09e2062b3/src/qol_field_moves.c#L645C4-L645C4) takes the HM or TM constant as an input, instead of the move itself. If different moves have been assigned to those machines, then it will not appropriately check the move.
-
-
 
 # Support
 ## Frequently Asked Questions (FAQ)
