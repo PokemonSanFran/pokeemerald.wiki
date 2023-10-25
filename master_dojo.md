@@ -1,48 +1,48 @@
-![Master Dojo Header]()
+![Master Dojo Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/dd51767d-6195-4b51-ae8d-62af987bd1cf)
 
 # Introduction
-<img alt="Demo of Master Dojo and Restricted Sparring" src="" width=480 height=320>
+<img alt="Demo of Master Dojo and Restricted Sparring" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
 
 This branch allows developers to add the Restricted Sparring to their decomp projects. Restricted Sparring is a special battle mode from Pokémon Sword and Shield, where players craft a monotype team and battle until they lose.
 
 This is not a 1:1 recreation of Restricted Sparring. The goal was able imagine Restricted Sparring as a Battle Facility in Pokémon Emerald, adhering to the common conventions of Emerald while retaining the spirit of the battle mode. The feature is set up in a way that the palyer could replace the Battle Arena in the Battle Frontier with the Master Dojo.
 
-**Thank you very much** to ??? for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
+**Thank you very much** to GriffinR for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
 
 # Features 
 ## Monotype Check
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of the player attempting to enter Restricted Sparring without having a party that matches the selected type" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
 
 The player's party is checked to see if it matches the selected type.
 
 ## Type Records
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of player scrolling through list of types, showing the number of wins for each type" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0d740d30-e51e-480e-8bf5-e3a7c9761cca" width=480 height=320>
 
 For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player]().
 
 ## Limited Heals
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of player healing their Pokemon between battles" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5c1729e5-1152-459c-93b7-35a7ca171f1f" width=480 height=320>
 
 Over the course a challenge, players can only heal a limited number of times.
 
 ## BP Calculation
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of the player getting BP after finishing a challenge" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4c38c54f-8ae7-4f3f-96de-f3d12c5e9829" width=480 height=320>
 
-At the end of the challenge, players will recieve Battle Points based on length of their streak.
+At the end of the challenge, players will receive Battle Points based on length of their streak.
 
 ## Item / Sketch Restoration
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of Alakazam using Trick, losing its item, and then getting it back after the battle" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/f6a8df84-e54a-4d4b-be5f-af0c8d04b470" width=480 height=320>
 
 After battle, items are restored, unless they are consumable items like Berries.
 
 ## Max Difficulty
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of the player running into a legendary during their first fight in the facility" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/014519b4-8f96-4958-87db-d291f20a1b27" width=480 height=320>
 
 Restricted Sparring battles begin in the highest difficulty of Frontier Trainers, as opposed to building over the course of a streak.
 
 ## Frontier Features
 ### Record / Rest / Level
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of the player recording their last battle and then taking a rest" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2ada5d01-ce34-45c1-b0d0-d37afce46ddb" width=480 height=320>
 
 Features from `pokeemerald`'s Battle Facilities return:
 
@@ -53,14 +53,14 @@ Features from `pokeemerald`'s Battle Facilities return:
     - Open Level: All opposing Pokémon match the level of the player's highest level Pokémon, but is no less than 60.
 
 ### Symbols
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Gif of the player getting the Gold Guts symbol" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4c38c54f-8ae7-4f3f-96de-f3d12c5e9829" width=480 height=320>
 
 After winning 50% of the types in a Level Mode, the player recieves the Silver Guts Symbol. After winning 100% of the types in a Level mode, the player recieves the Gold Guts Symbol.
 
 ## Optional
 
 ### Maps / Scripts
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Lorem" src="https://i.imgur.com/4PxbDgy.gif" width=480 height=320>
 
 This branch comes with the scripts required for the entire facility to work out of the box. Optionally, the developer can pull the `master_dojo_maps` branch, which features the Lobby and Battle Room (copied from the Battle Arena). `.pory` files for the the Battle Room and Battle Lobby are also included, for developers that utilize [poryscript]().
 
