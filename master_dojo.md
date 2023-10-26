@@ -3,11 +3,13 @@
 # Introduction
 <img alt="Demo of Master Dojo and Restricted Sparring" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
 
-This branch allows developers to add the Restricted Sparring to their decomp projects. Restricted Sparring is a special battle mode from Pokémon Sword and Shield, where players craft a monotype team and battle until they lose.
+This branch allows developers to add [Restricted Sparring](https://bulbapedia.bulbagarden.net/wiki/Restricted_Sparring) to their `pokeemerald` decompilation projects.
 
-This is not a 1:1 recreation of Restricted Sparring. The goal was able imagine Restricted Sparring as a Battle Facility in Pokémon Emerald, adhering to the common conventions of Emerald while retaining the spirit of the battle mode. The feature is set up in a way that the palyer could replace the Battle Arena in the Battle Frontier with the Master Dojo.
+Restricted Sparring is a battle facility challenge introduced in [The Isle of Armor](https://bulbapedia.bulbagarden.net/wiki/The_Isle_of_Armor) that takes place in the Master Dojo's Battle Court. The goal is for challengers to win five consecutive battles using a team of three Pokémon of a common type.
 
-**Thank you very much** to GriffinR for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/pokevial#contributors)
+This is not a 1:1 recreation of Restricted Sparring. The goal was able re-imagine Restricted Sparring as a [Battle Facility](https://bulbapedia.bulbagarden.net/wiki/Battle_facility) in pokeemerald, adhering to the common conventions of `pokeemerald` while retaining the original spirit of the battle mode. The feature is set up in a way that the developer could replace the Battle Arena in the Battle Frontier with the Master Dojo.
+
+**Thank you very much** to GriffinRichards for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/master_dojo#contributors)
 
 # Features 
 ## Monotype Check
@@ -18,7 +20,7 @@ The player's party is checked to see if it matches the selected type.
 ## Type Records
 <img alt="Gif of player scrolling through list of types, showing the number of wins for each type" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0d740d30-e51e-480e-8bf5-e3a7c9761cca" width=480 height=320>
 
-For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player]().
+For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player](https://github.com/PokemonSanFran/pokeemerald/wiki/master_dojo#record-used-mons).
 
 ## Limited Heals
 <img alt="Gif of player healing their Pokemon between battles" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5c1729e5-1152-459c-93b7-35a7ca171f1f" width=480 height=320>
@@ -60,12 +62,12 @@ After winning 50% of the types in a Level Mode, the player recieves the Silver G
 ## Optional
 
 ### Maps / Scripts
-<img alt="Lorem" src="https://i.imgur.com/4PxbDgy.gif" width=480 height=320>
+<img alt="Gif showing the maps for the BattleRoom and BattleLobby in Porymap" src="https://i.imgur.com/4PxbDgy.gif" width=480 height=320>
 
-This branch comes with the scripts required for the entire facility to work out of the box. Optionally, the developer can pull the `master_dojo_maps` branch, which features the Lobby and Battle Room (copied from the Battle Arena). `.pory` files for the the Battle Room and Battle Lobby are also included, for developers that utilize [poryscript]().
+This branch comes with the scripts required for the entire facility to work. Optionally, the developer can pull the `master_dojo_maps` branch, which features the Lobby and Battle Room (copied from the Battle Arena). `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
 
 ### Record Used Mons
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Screenshot showing the player with their cursor on the Normal type, and a window showing the Pokémon used to achieve the highest streak." src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/93883d26-e874-4aba-b360-c4997851c388" width=480 height=320>
 
 Developers can enable the ability to save the Pokémon used to set a type's streak, which will appear when the player is choosing a type.
 
@@ -83,6 +85,10 @@ Players will recieve Battle Points at the end of the challenge, not after every 
 
 There is no level scaling for opposing Trainers.
 
+## Dynymax
+
+Players cannot Dynamax.
+
 # Installation
 These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), have a basic understanding of C, and are familiar with using the in-game scripting language. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
 
@@ -93,7 +99,7 @@ If you would like the version of this branch that comes with maps, replace `mast
 From the root directory of your project, run the following commands in your terminal program of choice:
 
 ```bash
-git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
+git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's `pokeemerald` branch as a remote repo.
 git pull psf-emerald master_dojo # This pulls in the master_dojo feature branch
 ```
 
@@ -109,13 +115,13 @@ You can manually implement the features using [the diff between this branch and 
 ## Saveblock2 space
 Restricted Sparring consumes 36 bytes of space in `gSaveblock2`, used for storing the number of wins for each types and each level mode.
 
-If the developer enables `RESTRICTED_SPARRING_MONS`, Restricted Sparring consumes 684 bytes of space, storing the species and personality for the 3 Pokémon for each type and level mode. `gSaveblock2` does not have 684 bytes of free space, so developers will need to free up more space.
+If the developer enables `RESTRICTED_SPARRING_MONS`, Restricted Sparring consumes 684 bytes of space, storing the species and personality for the 3 Pokémon for each type and level mode. **`gSaveblock2` does not have 684 bytes of free space, so developers will need to free up more space before compiling.**
 
 ### Saving Space
 A developer could save space by doing any of the following:
 
 |Remove | Impact | % Saved | % Saved w/ `RESTRICTED_SPARRING_MONS`|
-|---|---|
+|---|---|---|---|
 | Level Mode | Players can only enter the facility with the mon level defined by the developer. | 50 | 50 |
 | Personality | Saved mons will only show a species but not the right form | n/a | 37 |
 
@@ -138,47 +144,47 @@ struct RestrictedSparring restrictedSparring[NUMBER_OF_MON_TYPES][FRONTIER_LVL_M
 
 ## Lobby Pre Challenge
 
-### [Monotype Check]()
-To start a challenge, the player talks to the attendant, chooses a level mode, and a type. If [`Sparring_CheckIfPartyMonMatchesType`]() does not detect that player has three Pokémon that matches the chosen type and level, the challenge registration is refused.
+### Monotype Check
+To start a challenge, the player talks to the attendant, chooses a level mode, and a type. If [`Sparring_CheckIfPartyMonMatchesType`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L354) does not detect that player has three Pokémon that matches the chosen type and level, the challenge registration is refused.
 
-### [Type Records]()
-In the type menu, when the player's cursor is selecting a type that the player has previous won for the selected Level Mode, the longest streak for that type is shown by [`FillRestrictedSparringWinWindow`](). When enabled in [`include/config.h`](), when the cursor is hovering over a type that the player has won, the Pokémon used are displayed by [`FillRestrictedSparringTypeMons`]().
+### Type Records
+In the type menu, when the player's cursor is selecting a type that the player has previous won for the selected Level Mode, the longest streak for that type is shown by [`FillRestrictedSparringWinWindow`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L470). When enabled in [`include/config.h`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/config.h#L60), when the cursor is hovering over a type that the player has won, the Pokémon used are displayed by [`FillRestrictedSparringTypeMons`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L489).
 
 ## Battle Room
 
 ### Max Difficulty
-[`GetRandomScaledFrontierTrainerId`]() looks at the number of consectutive challenges the player has won in that Battle Facility, and sets table that Pokémon are pulled from based on the progress - the greater the number, the more powerful the Pokémon are, up to 7. [`Sparring_SetChallengeNumToMax`]() bypasses this, always skipping to the hardest possible difficulty, mimicking the difficulty of the battles from Sword and Shield.
+[`GetRandomScaledFrontierTrainerId`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/battle_tower.c#L1105) looks at the number of consectutive challenges the player has won in that Battle Facility, and sets table that Pokémon are pulled from based on the progress - the greater the number, the more powerful the Pokémon are, up to 7. [`Sparring_SetChallengeNumToMax`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L405) bypasses this, always skipping to the hardest possible difficulty, mimicking the difficulty of the battles from Sword and Shield.
 
 Developers can disable this by either removing the line where `Sparring_SetChallengeNumToMax` is called, or having that function always return `challegeNum`, and battles will resume the same difficulty curve found in `pokeemerald`.
 
 ### Limited Heals
-Over the course of a challenge, players can only heal their Pokémon [`SPARRING_MAX_NUM_RESTORE`]() number of times. This is set to 2 by default, but can be changed by the developer.
+Over the course of a challenge, players can only heal their Pokémon [`SPARRING_MAX_NUM_RESTORE`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L28) number of times. This is set to 2 by default, but can be changed by the developer.
 
 ### Type Win / Max Streak
-When the player achieves `SPARRING_MIN_STREAK`, they are registered as having a win for that type and Level Mode. Players can keep going until they win `SPARRING_MAX_STREAK` times in a row, which will automatically end the battle. [By default, these are 5, and 255 respectively](), but can be changed by the developer.
+When the player achieves `SPARRING_MIN_STREAK`, they are registered as having a win for that type and Level Mode. Players can keep going until they win `SPARRING_MAX_STREAK` times in a row, which will automatically end the battle. [By default, these are 5, and 255 respectively](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L39), but can be changed by the developer.
 
 #### `SPARRING_MAX_STREAK`
-Increasing this value past 255 requires the developer to also change the [`winStreak`]() on the SaveBlock, or record will overflow to 0 after win 255.
+Increasing this value past 255 requires the developer to also change the [`winStreak`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/global.h#L380) on the SaveBlock, or record will overflow to 0 after win 255.
 
 #### Disable Stop
 Developers can comment out `MasterDojo_BattleRoom_EventScript_StopChallenge` from being called, which will allow players to continue the challenge until they retire or lose a battle. Battles over `SPARRING_MAX_STREAK` will not be counted towards a streak or rewards.
 
 ### Item / Sketch Restoration
-After every battle, [`RestoreNonConsumableHeldItems`]() will restore the player's Pokémon's held item, unless the item belongs in `POCKET_BERRIES`. At the end of the challenge, all items are restored. To allow berries to be restored, develoeprs can disable the check for [`IsItemConsumable`](), or always return `FALSE`.
+After every battle, [`RestoreNonConsumableHeldItems`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L270) will restore the player's Pokémon's held item, unless the item belongs in `POCKET_BERRIES`. At the end of the challenge, all items are restored. To allow berries to be restored, develoeprs can disable the check for [`IsItemConsumable`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L258), or always return `FALSE`.
 
-After every battle, if Sketch was used, [`ResetSketchedMoves`]() will revert the new move to Sketch and retore its PP. Disabling this will allow Sketch to retain the sketched move until the player ends the challenge and returns to the Lobby.
+After every battle, if Sketch was used, [`ResetSketchedMoves`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L287) will revert the new move to Sketch and retore its PP. Disabling this will allow Sketch to retain the sketched move until the player ends the challenge and returns to the Lobby.
 
 ## Lobby Post Challenge
 
 ### Battle Points
 
-[`CalculateBattlePoints`]() works as follows:
+[`CalculateBattlePoints`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L319) works as follows:
 
 For every battle that the player wins, they recieve `SPARRING_BP_BASE` points.
 For every battle won that is a multiple of `SPARRING_BP_BONUS_MATCH`, the player will instead recieve `SPARRING_BP_STREAK_BONUS`.
 If the player achieves a streak of `SPARRING_BP_BONUS_MATCH` for that type and Level Mode for the first time, the player additionally recieves `SPARRING_BP_TYPE_WIN_BONUS`.
 
-[Default values]() are as follows, but can be changed by the developer.
+[Default values](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L30) are as follows, but can be changed by the developer.
 
 |Name | Value|
 |---|---|
@@ -188,16 +194,16 @@ If the player achieves a streak of `SPARRING_BP_BONUS_MATCH` for that type and L
 |`SPARRING_BP_TYPE_WIN_BONUS`|30|
 
 # Known Issues
-<img alt="Lorem" src="" width=480 height=320>
+<img alt="Screenshot showing the player with their cursor on the Normal type, and a window showing the Pokémon used to achieve the highest streak." src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/c1151b43-94a7-4648-81cd-26c4dc6a8d06" width=480 height=320>
 
-When 
+There are not enough unused palettes in the overworld to support three unique mon icons. Using a [dynamic overworld palette management system](https://github.com/pret/pokeemerald/wiki/Feature-Branches/#dynamic-ow-pals) will resolve this issue.
 
 # Support
 ## Frequently Asked Questions (FAQ)
 n/a
 
 ## Other Questions
-If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [pokeemerald channel of the pret Discord server](https://discord.gg/yG8zpMVr8x). You can tag `pkmnsnfrn` and we will try to help if we can.
+If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [`pokeemerald` channel of the pret Discord server](https://discord.gg/yG8zpMVr8x). You can tag `pkmnsnfrn` and we will try to help if we can.
 
 # Donations
 If you got some use out of this feature, please consider donating. 
@@ -209,6 +215,8 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
+## [GriffinR](https://github.com/GriffinRichards/)
+* Helped identify issues with `IsItemConsumable`.
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
