@@ -1,4 +1,4 @@
-![Master Dojo Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/dd51767d-6195-4b51-ae8d-62af987bd1cf)
+![Restricted Sparring Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/dd51767d-6195-4b51-ae8d-62af987bd1cf)
 
 # Introduction
 <img alt="Demo of Master Dojo and Restricted Sparring" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
@@ -9,7 +9,7 @@ Restricted Sparring is a battle facility challenge introduced in [The Isle of Ar
 
 This is not a 1:1 recreation of Restricted Sparring. The goal was able re-imagine Restricted Sparring as a [Battle Facility](https://bulbapedia.bulbagarden.net/wiki/Battle_facility) in pokeemerald, adhering to the common conventions of `pokeemerald` while retaining the original spirit of the battle mode. The feature is set up in a way that the developer could replace the Battle Arena in the Battle Frontier with the Master Dojo.
 
-**Thank you very much** to GriffinRichards for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/master_dojo#contributors)
+**Thank you very much** to GriffinRichards for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/restricted_sparring#contributors)
 
 # Features 
 ## Monotype Check
@@ -20,7 +20,7 @@ The player's party is checked to see if it matches the selected type.
 ## Type Records
 <img alt="Gif of player scrolling through list of types, showing the number of wins for each type" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0d740d30-e51e-480e-8bf5-e3a7c9761cca" width=480 height=320>
 
-For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player](https://github.com/PokemonSanFran/pokeemerald/wiki/master_dojo#record-used-mons).
+For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player](https://github.com/PokemonSanFran/pokeemerald/wiki/restricted_sparring#record-used-mons).
 
 ## Limited Heals
 <img alt="Gif of player healing their Pokemon between battles" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5c1729e5-1152-459c-93b7-35a7ca171f1f" width=480 height=320>
@@ -64,7 +64,7 @@ After winning 50% of the types in a Level Mode, the player recieves the Silver G
 ### Maps / Scripts
 <img alt="Gif showing the maps for the BattleRoom and BattleLobby in Porymap" src="https://i.imgur.com/4PxbDgy.gif" width=480 height=320>
 
-This branch comes with the scripts required for the entire facility to work. Optionally, the developer can pull the `master_dojo_maps` branch, which features the Lobby and Battle Room (copied from the Battle Arena). `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
+This branch comes with the scripts required for the entire facility to work. Optionally, the developer can pull the `restricted_sparring_maps` branch, which features the Lobby and Battle Room (copied from the Battle Arena). `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
 
 ### Record Used Mons
 <img alt="Screenshot showing the player with their cursor on the Normal type, and a window showing the Pokémon used to achieve the highest streak." src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/93883d26-e874-4aba-b360-c4997851c388" width=480 height=320>
@@ -92,7 +92,7 @@ Players cannot Dynamax.
 # Installation
 These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), have a basic understanding of C, and are familiar with using the in-game scripting language. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
 
-If you would like the version of this branch that comes with maps, replace `master_dojo` with `master_dojo_maps` in all following instructions.
+If you would like the version of this branch that comes with maps, replace `restricted_sparring` with `restricted_sparring_maps` in all following instructions.
 
 ## git merge (recommended)
 
@@ -100,7 +100,7 @@ From the root directory of your project, run the following commands in your term
 
 ```bash
 git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's `pokeemerald` branch as a remote repo.
-git pull psf-emerald master_dojo # This pulls in the master_dojo feature branch
+git pull psf-emerald restricted_sparring # This pulls in the restricted_sparring feature branch
 ```
 
 ## Manual merge
@@ -109,7 +109,7 @@ If your project is:
 * Using a different base (pokeemerald-expansion or pokefirered)
 * Some other reason that I can't think of
 
-You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/master_dojo/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
+You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/restricted_sparring/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
 
 # Warnings
 ## Saveblock2 space
@@ -141,6 +141,18 @@ struct RestrictedSparring
 struct RestrictedSparring restrictedSparring[NUMBER_OF_MON_TYPES][FRONTIER_LVL_MODE_COUNT]; // NUMBER_OF_MON_TYPES * FRONTIER_LVL_MODE_COUNT * 19 = 684 bytes
 ```
 # Usage
+
+## Script Dependency
+If you pulled the `restricted_sparring` branch, this feature will not work out of the box.
+
+* [`data/scripts/restricted_sparring.inc`](https://github.com/PokemonSanFran/pokeemerald/blob/restricted_sparring_maps/data/scripts/restricted_sparring.inc) has all of the scripts for Restricted Sparring to work, but all of the calls to map specific scripts have been commented out. You will need to manually re-enable them.
+* [`data/maps/MasterDojo_Lobby/scripts.inc`](https://github.com/PokemonSanFran/pokeemerald/tree/restricted_sparring_maps/data/maps/MasterDojo_Lobby) has the mapscripts that are required to go in the entrance or lobby of your intended Battle Facility.
+    * To start a Restricted Sparring challenge, run the script `RestrictedSparring_Entrance_EventScript_AskEnterChallenge`.
+    * To check the Restricted Sparring records, run the script `RestrictedSparring_Entrance_EventScript_ShowResults`.
+    * To read the Restricted Sparring rules, run the script `RestrictedSparring_EventScript_RulesBoard`.
+*  [`data/maps/MasterDojo_BattleRoom/scripts.inc`](https://github.com/PokemonSanFran/pokeemerald/tree/restricted_sparring_maps/data/maps/MasterDojo_BattleRoom) has the mapscripts that are required to go in the arena of Battle Room of your intended Battle Facility.
+
+All aforementioned directories contain `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
 
 ## Lobby Pre Challenge
 
