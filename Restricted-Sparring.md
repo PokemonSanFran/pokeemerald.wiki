@@ -157,46 +157,46 @@ All aforementioned directories contain `.pory` files are also included for devel
 ## Lobby Pre Challenge
 
 ### Monotype Check
-To start a challenge, the player talks to the attendant, chooses a level mode, and a type. If [`Sparring_CheckIfPartyMonMatchesType`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L354) does not detect that player has three Pokémon that matches the chosen type and level, the challenge registration is refused.
+To start a challenge, the player talks to the attendant (`RestrictedSparring_Entrance_EventScript_AskEnterChallenge`) , chooses a level mode, and a type. If [`Sparring_CheckIfPartyMonMatchesType`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L355) does not detect that player has three Pokémon that matches the chosen type and level, the challenge registration is refused.
 
 ### Type Records
-In the type menu, when the player's cursor is selecting a type that the player has previous won for the selected Level Mode, the longest streak for that type is shown by [`FillRestrictedSparringWinWindow`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L470). When enabled in [`include/config.h`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/config.h#L60), when the cursor is hovering over a type that the player has won, the Pokémon used are displayed by [`FillRestrictedSparringTypeMons`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L489).
+In the type menu, when the player's cursor is selecting a type that the player has previous won for the selected Level Mode, the longest streak for that type is shown by [`FillRestrictedSparringWinWindow`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L470). When enabled in [`include/config.h`](https://github.com/PokemonSanFran/pokeemerald/blob/restricted_sparring/include/config.h), when the cursor is hovering over a type that the player has won, the Pokémon used are displayed by [`FillRestrictedSparringTypeMons`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L489).
 
 ## Battle Room
 
 ### Max Difficulty
-[`GetRandomScaledFrontierTrainerId`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/battle_tower.c#L1105) looks at the number of consectutive challenges the player has won in that Battle Facility, and sets table that Pokémon are pulled from based on the progress - the greater the number, the more powerful the Pokémon are, up to 7. [`Sparring_SetChallengeNumToMax`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L405) bypasses this, always skipping to the hardest possible difficulty, mimicking the difficulty of the battles from Sword and Shield.
+[`GetRandomScaledFrontierTrainerId`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/battle_tower.c#L1105) looks at the number of consectutive challenges the player has won in that Battle Facility, and sets table that Pokémon are pulled from based on the progress - the greater the number, the more powerful the Pokémon are, up to 7. [`Sparring_SetChallengeNumToMax`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L405) bypasses this, always skipping to the hardest possible difficulty, mimicking the difficulty of the battles from Sword and Shield.
 
 Developers can disable this by either removing the line where `Sparring_SetChallengeNumToMax` is called, or having that function always return `challegeNum`, and battles will resume the same difficulty curve found in `pokeemerald`.
 
 ### Limited Heals
-Over the course of a challenge, players can only heal their Pokémon [`SPARRING_MAX_NUM_RESTORE`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L28) number of times. This is set to 2 by default, but can be changed by the developer.
+Over the course of a challenge, players can only heal their Pokémon [`SPARRING_MAX_NUM_RESTORE`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/include/constants/restricted_sparring.h#L28) number of times. This is set to 2 by default, but can be changed by the developer.
 
 ### Type Win / Max Streak
-When the player achieves `SPARRING_MIN_STREAK`, they are registered as having a win for that type and Level Mode. Players can keep going until they win `SPARRING_MAX_STREAK` times in a row, which will automatically end the battle. [By default, these are 5, and 255 respectively](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L39), but can be changed by the developer.
+When the player achieves `SPARRING_MIN_STREAK`, they are registered as having a win for that type and Level Mode. Players can keep going until they win `SPARRING_MAX_STREAK` times in a row, which will automatically end the battle. [By default, these are 5, and 255 respectively](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/include/constants/restricted_sparring.h#L39), but can be changed by the developer.
 
 #### `SPARRING_MAX_STREAK`
-Increasing this value past 255 requires the developer to also change the [`winStreak`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/global.h#L380) on the SaveBlock, or record will overflow to 0 after win 255.
+Increasing this value past 255 requires the developer to also change the [`winStreak`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/include/global.h#L380) on the SaveBlock, or record will overflow to 0 after win 255.
 
 #### Disable Stop
 Developers can comment out `MasterDojo_BattleRoom_EventScript_StopChallenge` from being called, which will allow players to continue the challenge until they retire or lose a battle. Battles over `SPARRING_MAX_STREAK` will not be counted towards a streak or rewards.
 
 ### Item / Sketch Restoration
-After every battle, [`RestoreNonConsumableHeldItems`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L270) will restore the player's Pokémon's held item, unless the item belongs in `POCKET_BERRIES`. At the end of the challenge, all items are restored. To allow berries to be restored, develoeprs can disable the check for [`IsItemConsumable`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L258), or always return `FALSE`.
+After every battle, [`RestoreNonConsumableHeldItems`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L270) will restore the player's Pokémon's held item, unless the item belongs in `POCKET_BERRIES`. At the end of the challenge, all items are restored. To allow berries to be restored, develoeprs can disable the check for [`IsItemConsumable`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L258), or always return `FALSE`.
 
-After every battle, if Sketch was used, [`ResetSketchedMoves`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L287) will revert the new move to Sketch and retore its PP. Disabling this will allow Sketch to retain the sketched move until the player ends the challenge and returns to the Lobby.
+After every battle, if Sketch was used, [`ResetSketchedMoves`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L287) will revert the new move to Sketch and retore its PP. Disabling this will allow Sketch to retain the sketched move until the player ends the challenge and returns to the Lobby.
 
 ## Lobby Post Challenge
 
 ### Battle Points
 
-[`CalculateBattlePoints`](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/src/restricted_sparring.c#L319) works as follows:
+[`CalculateBattlePoints`](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/src/restricted_sparring.c#L319) works as follows:
 
 For every battle that the player wins, they recieve `SPARRING_BP_BASE` points.
 For every battle won that is a multiple of `SPARRING_BP_BONUS_MATCH`, the player will instead recieve `SPARRING_BP_STREAK_BONUS`.
 If the player achieves a streak of `SPARRING_BP_BONUS_MATCH` for that type and Level Mode for the first time, the player additionally recieves `SPARRING_BP_TYPE_WIN_BONUS`.
 
-[Default values](https://github.com/PokemonSanFran/pokeemerald/blob/16dd0d1d76e0e4dbec0843e6cba46bf064ea062f/include/constants/restricted_sparring.h#L30) are as follows, but can be changed by the developer.
+[Default values](https://github.com/PokemonSanFran/pokeemerald/blob/45da23c622990ecbe8d08c2b227eaf2edae68933/include/constants/restricted_sparring.h#L30) are as follows, but can be changed by the developer.
 
 |Name | Value|
 |---|---|
