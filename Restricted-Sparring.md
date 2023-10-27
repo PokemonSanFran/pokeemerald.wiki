@@ -9,7 +9,7 @@ Restricted Sparring is a battle facility challenge introduced in [The Isle of Ar
 
 This is not a 1:1 recreation of Restricted Sparring. The goal was able re-imagine Restricted Sparring as a [Battle Facility](https://bulbapedia.bulbagarden.net/wiki/Battle_facility) in pokeemerald, adhering to the common conventions of `pokeemerald` while retaining the original spirit of the battle mode. The feature is set up in a way that the developer could replace the Battle Arena in the Battle Frontier with the Master Dojo.
 
-**Thank you very much** to GriffinRichards for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/restricted_sparring#contributors)
+**Thank you very much** to GriffinRichards for their contributions. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/Restricted-Sparring#contributors)
 
 # Features 
 ## Monotype Check
@@ -20,7 +20,7 @@ The player's party is checked to see if it matches the selected type.
 ## Type Records
 <img alt="Gif of player scrolling through list of types, showing the number of wins for each type" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0d740d30-e51e-480e-8bf5-e3a7c9761cca" width=480 height=320>
 
-For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player](https://github.com/PokemonSanFran/pokeemerald/wiki/restricted_sparring#record-used-mons).
+For each type and level mode, the game will remember the player's streak. Optionally, the game can remember [what Pokémon were used by the player](https://github.com/PokemonSanFran/pokeemerald/wiki/Restricted-Sparring#record-used-mons).
 
 ## Limited Heals
 <img alt="Gif of player healing their Pokemon between battles" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/5c1729e5-1152-459c-93b7-35a7ca171f1f" width=480 height=320>
