@@ -1,4 +1,4 @@
-![Restricted Sparring Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/dd51767d-6195-4b51-ae8d-62af987bd1cf)
+![Restricted Sparring Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/f1ec30d5-b3d3-4bd8-94ec-323fa4e488b7)
 
 # Introduction
 <img alt="Demo of Master Dojo and Restricted Sparring" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
