@@ -140,6 +140,10 @@ All changes to this project will be documented in this section. The format is ba
 * A constant has been introduced to [`include/qol_field_moves.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h) which impacts the Field Move related animations in [`object_event_anims.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/src/data/object_events/object_event_anims.h) which will allow developers to control the speed at which each Field Move occurs.
 * Secret Power now has Tool, Can Learn and Automatic Use functionality.
 
-## [1.0.1] - 2013-11-13
+## [1.0.2] - 2023-12-06
+### Fixed
+* `PartyHasMonLearnsKnowsFieldMove` was not properly returning `TRUE`, causing the player to stutter every step. Return cases have been added when success is found. ([ardorin](https://www.smogon.com/forums/members/m-dragon.21345/)) · ([300332d](https://github.com/PokemonSanFran/pokeemerald/commit/300332dc83ec0eb24ae63f3d288bbde4494dc813))
+
+## [1.0.1] - 2023-11-13
 ### Fixed
 * If the player used a Field Move while the Map Name Popup was visible, the popup would behave strangely. `HideMapNamePopUpWindow` was added to the beginning of every Field Move, which hides the Map Name Popup before executing the Field Move. ([archie#5000](https://www.youtube.com/channel/UCVVxdZT8jgRHNhmde63G77Q)) · ([9cf4e45](https://github.com/PokemonSanFran/pokeemerald/commit/9cf4e45bd4d1b18124b009b3184e7ca306d8c3f6))
