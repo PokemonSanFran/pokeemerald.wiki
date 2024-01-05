@@ -1,3 +1,5 @@
+# WARNING: this branch isn't ready for public usage, use at your own risk. there are optimizations I want to make before I release.
+
 ![Restricted Sparring Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/f1ec30d5-b3d3-4bd8-94ec-323fa4e488b7)
 
 # Introduction
