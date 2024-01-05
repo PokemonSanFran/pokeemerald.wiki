@@ -1,4 +1,10 @@
 # Feature Branches
+[![Vs. Seeker Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/1e844f68-09e1-481d-acdd-66ab1a6ec3e5)](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker)
+
+![Demo of Brendan opening the bag, using the VS Seeker and getting responses](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/45095a77-946d-43bf-b91c-cf6829c6f3e4)
+
+This is a port of the Vs. Seeker from Pokémon FireRed/LeafGreen for use in `pokeeemerald` decomp projects.
+***
 [![Unbound Quest Menu Header](https://user-images.githubusercontent.com/77138753/181390831-38777fa0-9e02-47a6-b205-847f3d777ee8.png)](https://github.com/PokemonSanFran/pokeemerald/wiki/Unbound-Quest-Menu)
 
 ![Demo of all Quest menu features](https://user-images.githubusercontent.com/77138753/178155255-16fa5351-8707-4f80-902e-f74801505cc1.png)
