@@ -5,7 +5,7 @@
 
 This is a port of the Vs. Seeker from Pokémon FireRed/LeafGreen for use in decomp projects.
 
-**Thank you very much** to Jaizu who originally wrote this implementation, and Sbird / Jasper for providing a code review. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#contributions)
+**Thank you very much** to Jaizu who originally wrote this implementation, and Sbird / Bassoonian for providing a code review. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/_edit#contributions)
 
 # Features
 ![May using the Vs. Seeker and getting three different responses](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6cc7065b-8a0e-4feb-836a-38a25bba620f)
@@ -243,7 +243,7 @@ If you got some use out of this feature, please consider donating.
 ## [Karathan#1337](https://github.com/SBird1337/)
 * [Performed code review for expansion](https://github.com/rh-hideout/pokeemerald-expansion/pull/3256)
 
-## [Jasper](https://github.com/Bassoonian)
+## [Bassoonian](https://github.com/Bassoonian)
 * [Performed code review for expansion](https://github.com/rh-hideout/pokeemerald-expansion/pull/3256)
 
 # CHANGELOG 
