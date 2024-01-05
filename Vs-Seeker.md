@@ -39,7 +39,6 @@ git pull psf_emerald vs_seeker #This pulls in the vs_seeker feature branch
 ## Manual merge
 If your project is:
 * Too far behind pokeemerald
-* Using a different base (pokeemerald-expansion)
 * Some other reason that I can't think of
 
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/pret/pokeemerald/compare/master...PokemonSanFran:pokeemerald:vs_seeker) as a guide. You will need to manually edit or create each of these files in your own project to properly recreate the feature.
@@ -80,7 +79,7 @@ The Vs. Seeker cannot be used until the Vs. Seeker is charged, and attempting to
 > charge the battery: N
 
 ## Usage
-If the Vs. Seeker is charged and used in a [valid location](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/#valid_locations), the Trainers that are on screen will indicate their state Talking to the Trainers that have a [valid battle state](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#features), will begin a rematch battle against them. The [difficulty level](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#rematch-difficulty) will depend on the player's progress throughout the game.
+If the Vs. Seeker is charged and used in a [valid location](https://github.com/PokemonSanFran/pokeemerald/wiki/vs_seeker/#valid_locations), the Trainers that are on screen will indicate their state. Talking to the Trainers that have a [valid battle state](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#features), will begin a rematch battle against them. The [difficulty level](https://github.com/PokemonSanFran/pokeemerald/wiki/Vs-Seeker#rematch-difficulty) will depend on the player's progress throughout the game.
 
 ## Rematch State
 Trainers that are Ready for Rematch will engage the player so long as the lower half of `gSaveBlock1Ptr->trainerRematchStepCounter` is less than `VSSEEKER_RECHARGE_STEPS`. 
@@ -93,13 +92,13 @@ When the player loads a new map, all reset states for all Traienrs are reset by 
 This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
 
 ### Gym Leader Rematches 
-#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143)
+#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
 Emerald's Match Call supports Gym Leader rematches, but Fire Red / Leaf Green's VS Seeker does not.
 
 To enable these rematches, the Vs. Seeker will function inside Gyms. Gym Leaders will respond as regular Trainers do.
 
 ### Valid Locations
-#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143)
+#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
 The Vs. Seeker can only be used in places that are:
 
 **Fire Red / Leaf Green**: 
@@ -125,7 +124,7 @@ The Vs. Seeker can only be used in places that are:
     * [Southern Island](https://bulbapedia.bulbagarden.net/wiki/Southern_Island#Layout)
 
 ### Rematch Difficulty
-#### [`src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/vs_seeker.c#L557)
+#### [`src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/vs_seeker.c#L557src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
 
 Some Trainers that can be rematched have several different teams that increase in difficulty. When a trainer is rematched, the `trainerID` that is loaded depeneds on the player's progress through the game. These checkpoints are when the player: 
 
@@ -171,26 +170,26 @@ Enabling animations will require the developer to either create sprites for the 
 
 The Vs. Seeker animation for protagaonists requires its own sprite sheet, arranged as seen above. The animation will then need to be enabled. Uncommenting the listed items in the following files will enable the animation for that protagonist.
 
-#### [`src/field_player_avatar.c`]()
+#### [`src/field_player_avatar.c`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/src/field_player_avatar.c)
 * `PLAYER_AVATAR_STATE_VSSEEKER` (both instances)
 
-#### [`include/constants/event_objects.h`]()
+#### [`include/constants/event_objects.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/include/constants/event_objects.h)
 * `OBJ_EVENT_GFX_BRENDAN_VS_SEEKER`
 * `OBJ_EVENT_GFX_MAY_VS_SEEKER`
 
-#### [`src/data/object_events/object_event_pic_tables.h`]()
+#### [`src/data/object_events/object_event_pic_tables.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/src/data/object_events/object_event_pic_tables.h)
 * `sPicTable_MayVSSeeker`
 * `sPicTable_BrendanVSSeeker`
 
-#### [`src/data/object_events/object_event_graphics_info.h`]()
+#### [`src/data/object_events/object_event_graphics_info.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/src/data/object_events/object_event_graphics_info.h)
 * `gObjectEventGraphicsInfo_BrendanVSSeeker`
 * `gObjectEventGraphicsInfo_MayVSSeeker`
 
-#### [`src/data/object_events/object_event_graphics_info_pointers.h`]()
+#### [`src/data/object_events/object_event_graphics_info_pointers.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/src/data/object_events/object_event_graphics_info_pointers.h)
 * `&gObjectEventGraphicsInfo_BrendanVSSeeker`
 * `&gObjectEventGraphicsInfo_MayVSSeeker`
 
-#### [`src/data/object_events/object_event_graphics.h`]()
+#### [`src/data/object_events/object_event_graphics.h`](https://github.com/PokemonSanFran/pokeemerald/blob/vs_seeker/src/data/object_events/object_event_graphics.h)
 * `gObjectEventPic_BrendanVSSeeker`
 * `gObjectEventPic_MayVSSeeker`
 
@@ -199,47 +198,27 @@ The Vs. Seeker animation for protagaonists requires its own sprite sheet, arrang
 
 To give a specific NPC the raise hand and jump animation, their spritesheet must be modified to include states those states. 
 
-For each NPC, in `GetRunningBehaviorFromGraphicsId`, the applicable NPC's switch case will need to be changed from `MOVEMENT_TYPE_ROTATE_CLOCKWISE`.
+For each NPC, in `GetResponseMovementTypeFromTrainerGraphicsId`, the applicable NPC will need to be changed from `MOVEMENT_TYPE_ROTATE_CLOCKWISE`.
 
 In this example, the Beauty has been given the new animation.
 
 ```diff
-    switch (graphicsId)
-    {
-        case OBJ_EVENT_GFX_TUBER_M:
-        case OBJ_EVENT_GFX_TUBER_F:
-        case OBJ_EVENT_GFX_GENTLEMAN:
--       case OBJ_EVENT_GFX_BEAUTY:
-        case OBJ_EVENT_GFX_BLACK_BELT:
-        case OBJ_EVENT_GFX_BUG_CATCHER:
-        case OBJ_EVENT_GFX_EXPERT_F:
-        case OBJ_EVENT_GFX_EXPERT_M:
-        case OBJ_EVENT_GFX_FISHERMAN:
-        case OBJ_EVENT_GFX_CAMPER:
-        case OBJ_EVENT_GFX_TWIN:
-        case OBJ_EVENT_GFX_LITTLE_BOY:
-        case OBJ_EVENT_GFX_MAN_3:
-        case OBJ_EVENT_GFX_PICNICKER:
-        case OBJ_EVENT_GFX_YOUNGSTER:
-        case OBJ_EVENT_GFX_LITTLE_GIRL:
-        case OBJ_EVENT_GFX_LASS:
-        case OBJ_EVENT_GFX_WOMAN_1:
-        case OBJ_EVENT_GFX_WOMAN_2:
-        case OBJ_EVENT_GFX_HIKER:
-        case OBJ_EVENT_GFX_SAILOR:
-            return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
--           //return MOVEMENT_TYPE_RAISE_HAND_AND_JUMP;
-+       case OBJ_EVENT_GFX_BEAUTY:
+static u8 GetResponseMovementTypeFromTrainerGraphicsId(u8 graphicsId)
+{
++   if (graphicsId == OBJ_EVENT_GFX_BEAUTY)
 +           return MOVEMENT_TYPE_RAISE_HAND_AND_JUMP;
-        case OBJ_EVENT_GFX_TUBER_M_SWIMMING:
-        case OBJ_EVENT_GFX_SWIMMER_M:
-        case OBJ_EVENT_GFX_SWIMMER_F:
-            //return MOVEMENT_TYPE_RAISE_HAND_AND_SWIM;
-            return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
-        default:
-            //return MOVEMENT_TYPE_RAISE_HAND_AND_STOP;
-            return MOVEMENT_TYPE_FACE_DOWN;
-    }
++
+    if (IsRegularLandTrainer(graphicsId))
+        //return MOVEMENT_TYPE_RAISE_HAND_AND_JUMP;
+        return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
+
+    if (IsRegularWaterTrainer(graphicsId))
+        //return MOVEMENT_TYPE_RAISE_HAND_AND_SWIM;
+        return MOVEMENT_TYPE_ROTATE_CLOCKWISE;
+
+    //return MOVEMENT_TYPE_RAISE_HAND_AND_STOP;
+    return MOVEMENT_TYPE_FACE_DOWN;
+}
 ```
 # Known Issues
 
@@ -265,10 +244,16 @@ If you got some use out of this feature, please consider donating.
 ## [671gz](https://jaizu.moe/)
 * Wrote the [original implementation](https://github.com/citrusbolt/pokeheliodor/tree/vs-seeker).
 
+## [Karathan#1337](https://github.com/SBird1337/)
+* [Performed code review for expansion](https://github.com/rh-hideout/pokeemerald-expansion/pull/3256)
+
+## [Jasper](https://github.com/Bassoonian)
+* [Performed code review for expansion](https://github.com/rh-hideout/pokeemerald-expansion/pull/3256)
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1] - 2023-??-??
+## [1.0.1] - 2024-??-??
 ### Fixed
 * ???
 
