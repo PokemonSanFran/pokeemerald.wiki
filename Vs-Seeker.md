@@ -92,13 +92,13 @@ When the player loads a new map, all reset states for all Traienrs are reset by 
 This branch aims to replicate the Vs. Seeker as close as possible, only making changes to fit things that are specific to Kanto or the plot of Fire Red / LeafGreen.
 
 ### Gym Leader Rematches 
-#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
+#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143)
 Emerald's Match Call supports Gym Leader rematches, but Fire Red / Leaf Green's VS Seeker does not.
 
 To enable these rematches, the Vs. Seeker will function inside Gyms. Gym Leaders will respond as regular Trainers do.
 
 ### Valid Locations
-#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
+#### [`src/item_use.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/item_use.c#L1143)(https://github.com/PokemonSanFran/pokeemerald/bl)
 The Vs. Seeker can only be used in places that are:
 
 **Fire Red / Leaf Green**: 
