@@ -120,7 +120,7 @@ The Vs. Seeker can only be used in places that are:
     * [Southern Island](https://bulbapedia.bulbagarden.net/wiki/Southern_Island#Layout)
 
 ### Rematch Difficulty
-#### [`src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/vs_seeker.c#L557src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/bl)
+#### [`src/vs_seeker.c`](https://github.com/PokemonSanFran/pokeemerald/blob/e9c4dfac1aa67606f647c6d74fa2c7468a4bf8c3/src/vs_seeker.c#L557src/vs_seeker.c`)
 
 Some Trainers that can be rematched have several different teams that increase in difficulty. When a trainer is rematched, the `trainerID` that is loaded depeneds on the player's progress through the game. These checkpoints are when the player: 
 
