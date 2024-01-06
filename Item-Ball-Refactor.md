@@ -3,9 +3,9 @@
 # Introduction
 ![Brendan picking up an item ball](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4e03b1db-ee41-4703-b80c-a751f6522e75)
 
-Pokémon Emerald's item balls each have an associated script for them, but they are all identical in form and function. Rather than an individual script for each item, this branch replaces all of the scripts with `Common_EventScript_FindItem`, which behaves identically.
+Pokémon Emerald's item balls each have an associated script for them, but they are all identical in form and function. Rather than an individual script for each item, this branch replaces all of the scripts with `Common_EventScript_FindItem`, which behaves identically, and allows for multiple items to be gained at once. The messages that play when the player receives multiple of the same item have been updated to support multiplies of any item.
 
-**Thank you very much** to Deokishisu who originally wrote this [modification](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts), and Josh who wrote the [original tutorial](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts). [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/Item-Ball-Refactor#contributors)
+**Thank you very much** to Deokishisu, ShinyDragonHunter, ghoulslash, and Jaizu. [Please read more about their contributions and support their projects!](https://github.com/PokemonSanFran/pokeemerald/wiki/Item-Ball-Refactor#contributors)
 
 # Installation
 These instructions assume that you can build [pokeemerald](https://github.com/pret/pokeemerald), have a basic understanding of C, and are familiar with using the in-game scripting language. If you do not, please watch the tutorials series from [Team Aqua's Hideout](https://youtube.com/playlist?list=PLLNv9Lq6kDmTIYfN5NvgQRvfOHTOXl0uU).
@@ -30,9 +30,12 @@ You can manually implement the features using [the diff between this branch and 
 ### `VAR_0x8009`
 After the player interacts with an item ball, `VAR_0x8009` will contain the amount of the last picked up item. If a developer was previously using `VAR_0x8009` to restore something else, it will be overwritten.
 
+### `ITEMS_COUNT` and `MAX_BAG_ITEM_CAPACITY`
+If the developer tries to use `Common_EventScript_FindItem` to give the player an item with an ID greater than `ITEMS_COUNT` or more than `MAX_BAG_ITEM_CAPACITY` of an item, the value will default to the defined maximum, respectively. A quantity of 0 will default to 1.
+
 ## Usage
 ### Existing Items
-This branch will convert all the existing scripts in `pokeemerald` to use `Common_EventScript_FindItem`.
+This branch will convert all the existing scripts in `pokeemerald` to use `Common_EventScript_FindItem`. No quantity is defined for these items, which defaults to 1.
 
 #### [`data/scripts/item_ball_scripts.inc` (Old)](https://github.com/pret/pokeemerald/blob/6c96641035099db8a2c1e680fb8793f1b29cf2fd/data/scripts/item_ball_scripts.inc#L4)
 ```
@@ -44,9 +47,9 @@ Route102_EventScript_ItemPotion::
 #### [`data/scripts/item_ball_scripts.inc` (New)](https://github.com/PokemonSanFran/pokeemerald/blob/0c5da41826c18e7225261533bb81e64c27ece23f/data/scripts/item_ball_scripts.inc)
 ```
 Common_EventScript_FindItem::
-	callnative GetObjectEventTrainerRangeFromTemplate
-	finditem VAR_RESULT
-	end
+    callnative GetItemBallIdAndAmountFromTemplate
+    finditem VAR_RESULT VAR_0x8009
+    end
 ```
 
 ### New Items
@@ -57,6 +60,7 @@ When adding a new object to a map, the object's fields must be set as follows:
 * **Script**: `Common_EventScript_FindItem`  (the script used for all item balls)
 * **Event Flag**: `FLAG_ITEM_HAMMERLOCKE_GREAT_BALL` (the flag used for the item in question, needs to be manually created by the developer and assigned)
 * **Sight Radius / Berry Tree ID**: `ITEM_GREAT_BALL` (the constant for the item the player should receive)
+* **Movement Radius X**: `10` (the amount of the item the player should receive. if this is 0, the player will receive 1.)
 
 #### json
 For the new object, add the following element to the `object_events` of the `map.json` for the map being edited.
@@ -66,15 +70,14 @@ For the new object, add the following element to the `object_events` of the `map
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "trainer_sight_or_berry_tree_id": "ITEM_GREAT_BALL", // the constant for the item the player should receive
       "script": "Common_EventScript_FindItem", // the script used for all item balls
-      "flag": "FLAG_ITEM_HAMMERLOCKE_GREAT_BALL" // the flag used for the item in question, needs to be manually created by the developer and assigned
-
+      "flag": "FLAG_ITEM_HAMMERLOCKE_GREAT_BALL", // the flag used for the item in question, needs to be manually created by the developer and assigned
+      "movement_range_x": 10, // the amount of the item the player should receive. if this is 0, the player will receive 1.
 
 // all elements below this line can be freely changed by the developer.
       "x": 41,
       "y": 4,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-      "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
     },
@@ -93,10 +96,17 @@ If you got some use out of this feature, please consider donating.
 
 # Contributors 
 ## [deokishisu](https://www.pokecommunity.com/member.php?u=22062)
-* Wrote the original implementation
+* [Wrote the original implementation](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts) of Set Up Item Balls on a Map Without Needing New Scripts
 
 ## [ShinyDragonHunter](https://github.com/ShinyDragonHunter)
-* Wrote the original tutorial
+* [Wrote the original tutorial](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts) for Set Up Item Balls on a Map Without Needing New Scripts
+* Provided the original code for `CopyItemNameHandlePlural`
+
+## [ghoulslash](https://www.pokecommunity.com/member.php?u=581824)
+* [Wrote the original implementation](https://github.com/pret/pokeemerald/wiki/Plural-Giveitem) of `gText_ObtainedTheItems`, `EventScript_ObtainedItemMessage`, and `EventScript_ObtainedItem`.
+
+## [Jaizu](https://jaizu.moe/)
+* [Wrote the original implementation](https://github.com/pret/pokeemerald/wiki/Plural-Giveitem) of `gText_PlayerFoundItems`, `EventScript_FoundItemMessage`, and `EventScript_FoundItem`.
 
 ## missiri
 * Asked me to make this branch
