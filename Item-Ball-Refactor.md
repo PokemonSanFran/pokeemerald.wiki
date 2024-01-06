@@ -56,7 +56,6 @@ When a developer wants to add a new item ball to the overworld of their game, th
 When adding a new object to a map, the object's fields must be set as follows:
 * **Script**: `Common_EventScript_FindItem`  (the script used for all item balls)
 * **Event Flag**: `FLAG_ITEM_HAMMERLOCKE_GREAT_BALL` (the flag used for the item in question, needs to be manually created by the developer and assigned)
-// all elements below this line can be freely changed by the developer.
 * **Sight Radius / Berry Tree ID**: `ITEM_GREAT_BALL` (the constant for the item the player should receive)
 
 #### json
