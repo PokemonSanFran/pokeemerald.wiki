@@ -50,7 +50,7 @@ Common_EventScript_FindItem::
 ```
 
 ### New Items
-When a developer wants to add a new item ball to the overworld of their game, they can do so either via json or [Porymap](https://huderlem.github.io/porymap/manual/editing-map-events.html#object-events).
+When a developer wants to add a new item ball to the overworld of their game, they can do so either via json or [Porymap](https://huderlem.github.io/porymap/manual/editing-map-events.html#object-events). Regardless of the method, the result will be the same - if the player has room in their bag, the item will be picked up, added to the inventory, and the flag for that item will be set.
 
 #### Porymap (reccomended)
 When adding a new object to a map, the object's fields must be set as follows:
@@ -79,8 +79,6 @@ For the new object, add the following element to the `object_events` of the `map
       "trainer_type": "TRAINER_TYPE_NONE",
     },
 ```
-
-After compiling, this item will then be placed on the x, y and elevation of whatever was defined.
 
 # Support
 If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [pokeemerald](https://discord.gg/yG8zpMVr8x) channel of the pret Discord server. You can tag `psf` or `deokishisu` and we will try to help if we can.
