@@ -1,7 +1,7 @@
 ![Item Ball Script Refactor](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/e423342b-dbc4-4eda-a963-4a6c071c4266)
 
 # Introduction
-![Brendan picking up an item ball](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4e03b1db-ee41-4703-b80c-a751f6522e75)
+![Brendan picking up an item ball](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6c651061-2733-42fc-8a71-a729c3416761)
 
 Pokémon Emerald's item balls each have an associated script for them, but they are all identical in form and function. Rather than an individual script for each item, this branch replaces all of the scripts with `Common_EventScript_FindItem`, which behaves identically, and allows for multiple items to be gained at once. The messages that play when the player receives multiple of the same item have been updated to support multiplies of any item.
 
@@ -31,7 +31,9 @@ You can manually implement the features using [the diff between this branch and 
 After the player interacts with an item ball, `VAR_0x8009` will contain the amount of the last picked up item. If a developer was previously using `VAR_0x8009` to restore something else, it will be overwritten.
 
 ### `ITEMS_COUNT` and `MAX_BAG_ITEM_CAPACITY`
-If the developer tries to use `Common_EventScript_FindItem` to give the player an item with an ID greater than `ITEMS_COUNT` or more than `MAX_BAG_ITEM_CAPACITY` of an item, the value will default to the defined maximum, respectively. A quantity of 0 will default to 1.
+* If the developer tries to use `Common_EventScript_FindItem` to give the player an item with an ID greater than `ITEMS_COUNT` or more than `MAX_BAG_ITEM_CAPACITY` of an item, the value will default to the defined maximum, respectively. 
+* Due to the bitfield on the Movement Radius X member of the `ObjectEventTemplate` struct, any quantity values over 255 will rollback over to 0.
+* A quantity of 0 that is given to `Common_EventScript_FindItem` will default to 1.
 
 ## Usage
 ### Existing Items
@@ -82,6 +84,92 @@ For the new object, add the following element to the `object_events` of the `map
       "trainer_type": "TRAINER_TYPE_NONE",
     },
 ```
+
+## Examples
+## `giveitem`
+```diff
+Route102_EventScript_RouteSignPetalburg::
++    giveitem ITEM_MAX_POTION,1
++    giveitem ITEM_MASTER_BALL,2
++    giveitem ITEM_TM_PSYCHIC,3
++    giveitem ITEM_SALAC_BERRY,4
++    giveitem ITEM_RED_ORB,5
+    msgbox Route102_Text_RouteSignPetalburg, MSGBOX_SIGN
+    end
+```
+https://github.com/PokemonSanFran/pokeemerald/assets/77138753/6a4464af-f160-48fb-87b2-cfb6865573f2
+
+## `finditem`
+```diff
+"object_events": [
++    {
++      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
++      "x": 11,
++      "y": 15,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
++      "movement_range_x": 255,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "ITEM_POTION",
++      "script": "Common_EventScript_FindItem",
++      "flag": "FLAG_ITEM_ROUTE_102_POTION"
++    },
++    {
++      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
++      "x": 11,
++      "y": 15,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
++      "movement_range_x": 4,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "ITEM_ULTRA_BALL",
++      "script": "Common_EventScript_FindItem",
++      "flag": "FLAG_UNUSED_0x020"
++    },
++    {
++      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
++      "x": 11,
++      "y": 15,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
++      "movement_range_x": 3,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "ITEM_TM_FLAMETHROWER",
++      "script": "Common_EventScript_FindItem",
++      "flag": "FLAG_ITEM_ROUTE_102_POTION"
++    },
++    {
++      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
++      "x": 11,
++      "y": 15,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
++      "movement_range_x": 2,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "ITEM_LIECHI_BERRY",
++      "script": "Common_EventScript_FindItem",
++      "flag": "FLAG_ITEM_ROUTE_102_POTION"
++    },
++    {
++      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
++      "x": 11,
++      "y": 15,
++      "elevation": 3,
++      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
++      "movement_range_x": 0,
++      "movement_range_y": 0,
++      "trainer_type": "TRAINER_TYPE_NONE",
++      "trainer_sight_or_berry_tree_id": "ITEM_RED_ORB",
++      "script": "Common_EventScript_FindItem",
++      "flag": "FLAG_ITEM_ROUTE_102_POTION"
++    },
+     {
+```
+https://github.com/PokemonSanFran/pokeemerald/assets/77138753/94f2b14e-dfdf-473e-a8c0-4886cd03a47a
 
 # Support
 If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [pokeemerald](https://discord.gg/yG8zpMVr8x) channel of the pret Discord server. You can tag `psf` or `deokishisu` and we will try to help if we can.
