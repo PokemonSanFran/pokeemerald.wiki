@@ -16,7 +16,7 @@ From the root directory of your project, run the following commands in your term
 
 ```bash
 git remote add psf-emerald https://github.com/PokemonSanFran/pokeemerald/ # This adds our team's pokeemerald branch as a remote repo.
-git pull psf-emerald item_ball_refactor #This pulls in the no-whiteout feature branch
+git pull psf-emerald item_ball_refactor #This pulls in the item_ball_refactor feature branch
 ```
 ## Manual merge
 If your project is:
