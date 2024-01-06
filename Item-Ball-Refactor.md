@@ -27,8 +27,8 @@ If your project is:
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/master...item_ball_refactor) as a guide. You will need to manually edit or create each of these files in your own project to recreate the feature properly.
 
 ## Warnings
-### `VAR_RESULT`
-After the player interacts with an item ball, `VAR_RESULT` will contain the itemId of the last picked up item. If a developer was previously using `VAR_RESULT` to restore something else, it will be overwritten.
+### `VAR_0x8009`
+After the player interacts with an item ball, `VAR_0x8009` will contain the amount of the last picked up item. If a developer was previously using `VAR_0x8009` to restore something else, it will be overwritten.
 
 ## Usage
 ### Existing Items
