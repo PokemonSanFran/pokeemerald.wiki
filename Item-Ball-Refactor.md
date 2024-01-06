@@ -1,7 +1,7 @@
 ![Item Ball Script Refactor](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/e423342b-dbc4-4eda-a963-4a6c071c4266)
 
 # Introduction
-![No whiteout functionality versus regular functionality demo](https://user-images.githubusercontent.com/77138753/184756042-67682568-822d-4941-ba59-5e35f6d5cfe0.png)
+![Brendan picking up an item ball](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4e03b1db-ee41-4703-b80c-a751f6522e75)
 
 Pokémon Emerald's item balls each have an associated script for them, but they are all identical in form and function. Rather than an individual script for each item, this branch replaces all of the scripts with `Common_EventScript_FindItem`, which behaves identically.
 
