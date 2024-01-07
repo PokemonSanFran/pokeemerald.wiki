@@ -189,6 +189,7 @@ If you got some use out of this feature, please consider donating.
 ## [ShinyDragonHunter](https://github.com/ShinyDragonHunter)
 * [Wrote the original tutorial](https://github.com/pret/pokeemerald/wiki/Set-Up-Item-Balls-on-a-Map-Without-Needing-New-Scripts) for Set Up Item Balls on a Map Without Needing New Scripts
 * Provided the original code for `CopyItemNameHandlePlural`
+* Pointed out an issue where ObjectEventTemplate needed to have a bitfield adjusted to allow for more than 15 items to be given
 
 ## [ghoulslash](https://www.pokecommunity.com/member.php?u=581824)
 * [Wrote the original implementation](https://github.com/pret/pokeemerald/wiki/Plural-Giveitem) of `gText_ObtainedTheItems`, `EventScript_ObtainedItemMessage`, and `EventScript_ObtainedItem`.
