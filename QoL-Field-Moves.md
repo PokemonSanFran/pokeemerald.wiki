@@ -146,6 +146,7 @@ All changes to this project will be documented in this section. The format is ba
 ## [1.0.3] - 2024-01-15
 ### Added
 * `ForcePlayerToPerformMovementAction` is added to `UseSurf` which allows the player to instantly start using Surf without waiting for the walking animation to finish. ([devolov](https://gitlab.com/devolov)) · ([e3b81e52b](https://github.com/PokemonSanFran/pokeemerald/commit/e3b81e52b3790e3dd754fadf1f1c27c8a5a7d393))
+* Fixed mixing of tabs and spaces ([devolov](https://gitlab.com/devolov)) · ([48cc36c9b](https://github.com/PokemonSanFran/pokeemerald/commit/48cc36c9b82970b6234d8e13086ab97dd95d9ec4))
 
 ## [1.0.2] - 2023-12-06
 ### Fixed
