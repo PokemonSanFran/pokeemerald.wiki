@@ -1,3 +1,7 @@
+# Resources
+* [Conversation where this information was worked on](https://discord.com/channels/442462691542695948/1092314695341445192) (requires joining the [pret discord](https://pret.github.io/)
+* [Source code in question](https://github.com/gainax3/retsam_00jupc/tree/main/src/frontier/roulette)
+
 # Game Board
 The Game Board is a 4 x 4 board, with a panel in each slot.
 
