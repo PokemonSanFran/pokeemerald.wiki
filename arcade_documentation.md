@@ -88,6 +88,7 @@ Challenge Number is `floor(winstreak / 7))`.
 Each column represents the current Challenge Number. If there is no checkmark for the event, it means that it will not be generated at that time.
 
 | Event | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Lower HP      |0|1|1|1|1|1|1|
 | Poison        |1|0|1|0|0|0|1|
 | Paralyze      |1|0|1|0|0|0|1|
@@ -113,10 +114,11 @@ Each column represents the current Challenge Number. If there is no checkmark fo
 | No Event      |1|1|1|1|1|1|1|
 
 #### Special Events
-Battle Number is (winstreak % 7) + 1). 
+Battle Number is `(winstreak % 7) + 1)`. 
 Each column represents the current Battle Number. If there is no checkmark for the event, it means that if that event is rolled during that battle, a different event is rolled.
 
 | Event | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 | Swap          |1 | 1 | 1 | 1 | 1 | 1 | 0 |
 | Speed Up      |1 | 1 | 1 | 1 | 1 | 1 | 0 |
 | Speed Down    |1 | 1 | 1 | 1 | 1 | 1 | 0 |
@@ -134,10 +136,12 @@ If the Game Board has been previously played during a challenge, the cursor will
 ### Position
 The cursor will move to the next numbered panel on the Game Board. If the cursor is on panel 15, it will move to panel 0.
 
-[0] [1] [2] [3]
-[4] [5] [6] [7]
-[8] [9] [10] [11]
-[12] [13] [14] [15]
+| | | | |
+| --- | --- | --- | --- |
+| 0 | 1 | 2 | 3 |
+| 4 | 5 | 6 | 7 |
+| 8 | 9 | 10 | 11 |
+| 12 | 13 | 14 | 15 |
 
 If the Game Board is in Random mode, the cursor will randomly choose a panel on the board, and move to that panel. Once a panel is chosen, the Game Board will exit random mode.
 
@@ -190,8 +194,69 @@ The player's Challenge Number is used to pick a group of items that is pulled fr
 
 If the Game Board chooses one of the give events, the impacted Trainer's party are all given the corresponding item. If the player is impacted and wins the battle, the player keeps the items until they are removed or the end of the challenge, whatever occurs first.
 
+### Item
 | Item Name | Group 1 | Group 2 | Group 3|
 | --- | --- | --- | --- |
+| King's Rock | ✅ | | |
+| Quick Claw | ✅ | | |
+| Brightpowder | ✅ | | |
+| Metronome | ✅ | | |
+| Big Root | ✅ | | |
+| Focus Band | ✅ | | ✅ |
+| Focus Sash | ✅ | | ✅ |
+| Leftovers | ✅ | | ✅ |
+| Iron Ball | ✅ | ✅ | |
+| Lagging Tail | ✅ | ✅ | |
+| Black Sludge | ✅ | ✅ | |
+| White Herb |  | ✅ | |
+| Power Herb |  | ✅ | |
+| Muscle Band |  | ✅ | |
+| Wise Glasses |  | ✅ | |
+| Shell Bell |  | ✅ | |
+| Scope Lens |  | ✅ | ✅ |
+| Wide Lens |  | ✅ | ✅ |
+| Zoom Lens |  | ✅ | ✅ |
+| Expert Belt |  | ✅ | ✅ |
+| Life Orb |  | ✅ | ✅ |
+| Choice Band |  | | ✅ |
+| Choice Scarf |  | | ✅ |
+| Choice Specs |  | | ✅ |
+
+### Berry
+| Berry Name | Group 1 | Group 2 | Group 3|
+| --- | --- | --- | --- |
+| Cheri Berry | ✅ | | |
+| Chesto Berry | ✅ | | |
+| Pecha Berry | ✅ | | |
+| Rawst Berry | ✅ | | |
+| Aspear Berry | ✅ | | |
+| Persim Berry | ✅ | ✅ | ✅ |
+| Sitrus Berry | ✅ | ✅ | ✅ |
+| Lum Berry | ✅ | ✅ | ✅ |
+| Occa Berry | | ✅ | |
+| Passho Berry | | ✅ | |
+| Wacan Berry | | ✅ | |
+| Rindo Berry | | ✅ | |
+| Yache Berry | | ✅ | |
+| Chople Berry | | ✅ | |
+| Kebia Berry | | ✅ | |
+| Shuca Berry | | ✅ | |
+| Coba Berry | | ✅ | |
+| Payapa Berry | | ✅ | |
+| Tanga Berry | | ✅ | |
+| Charti Berry | | ✅ | |
+| Kasib Berry | | ✅ | |
+| Haban Berry | | ✅ | |
+| Colbur Berry | | ✅ | |
+| Babiri Berry | | ✅ | |
+| Chilan Berry | | ✅ | |
+| Liechi Berry | | | ✅ |
+| Ganlon Berry | | | ✅ |
+| Salac Berry | | | ✅ |
+| Petaya Berry | | | ✅ |
+| Apicot Berry | | | ✅ |
+| Lansat Berry | | | ✅ |
+| Starf Berry | | | ✅ |
 
 ## Level Up
 The impacted Trainer's party all have their levels increased by 3, but will not exceed 100.
