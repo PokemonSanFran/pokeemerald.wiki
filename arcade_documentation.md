@@ -2,7 +2,7 @@
 The Game Board is a 4 x 4 board, with a panel in each slot.
 
 ## Countdown
-After the Game Board loads, the game will countdown from 3. At the beginning, the panels display a 3, will decrement the shown number every second.
+After the Game Board loads, the game will countdown from 3. At the beginning, the panels display a 3, which will decrement the shown number every second.
 
 ## Panels
 Once the countdown reaches zero, the Game Board generates 16 panels to be displayed on the Game Board.
@@ -54,7 +54,7 @@ If this panel is selected, what happens? There are 22 different events:
 For each panel, the impact is randomly chosen, and then an event is chosen based on the impact of the panel.
 
 ### Impact
-Each column is the percentange chance of an impact being generated for a specific panel.
+Each column is the percentage chance of an impact being generated for a specific panel.
 
 Win Streak is the number of wins in the player's current streak. This will be referred to as `winStreak`.
 
@@ -160,7 +160,7 @@ The cursor's default speed can range from -3 to +3. At the beginning of a challe
 
 
 ### Selection
-The cursor will stop moving when the player presses A or when 30 seconds have passed from when the cursor started moving (whiever happens first). When the cursor is stopped, the event stored in the panel where the cursor currently is will be used.
+The cursor will stop moving when the player presses A or when 30 seconds have passed from when the cursor started moving (whichever happens first). When the cursor is stopped, the event stored in the panel where the cursor currently is will be used.
 
 # Events
 
@@ -192,14 +192,14 @@ The player's Challenge Number is used to pick a group of items that is pulled fr
 | 6 | 2 |
 | 7+ | 3 |
 
-If the Game Board chooses one of the give events, the impacted Trainer's party are all given the corresponding item. If the player is impacted and wins the battle, the player keeps the items until they are removed or the end of the challenge, whatever occurs first.
+If the Game Board chooses one of the given events, the impacted Trainer's party are all given the corresponding item. If the player is impacted and wins the battle, the player keeps the items until they are removed or the end of the challenge, whatever occurs first.
 
 ### Item
 | Item Name | Group 1 | Group 2 | Group 3|
 | --- | --- | --- | --- |
 | King's Rock | ✅ | | |
 | Quick Claw | ✅ | | |
-| Brightpowder | ✅ | | |
+| Bright Powder | ✅ | | |
 | Metronome | ✅ | | |
 | Big Root | ✅ | | |
 | Focus Band | ✅ | | ✅ |
@@ -264,7 +264,7 @@ The impacted Trainer's party all have their levels increased by 3, but will not 
 The impacted Trainer will have their Pokémon's level returned to its original value after battle.
 
 ## Sun / Rain / Sand / Hail / Fog / Trick Room
-The battle will begin under the impacts of the relevant weather condition. This condition can be overwritten by moves or abilitis, but otherwise will stay until the battle ends. The exception is Trick Room, which will last for five turns.
+The battle will begin under the impacts of the relevant weather conditions. This condition can be overwritten by moves or abilities, but otherwise will stay until the battle ends. The exception is Trick Room, which will last for five turns.
 
 ## Special Events
 After the event is carried out, the battle normally occurs, unless otherwise stated.
