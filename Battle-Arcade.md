@@ -3,7 +3,7 @@
 ![Battle Arcade Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/47e08072-3d73-4efc-9a15-5f401031018f)
 
 # Introduction
-<img alt="Demo of Battle Arcade's game board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
+<img alt="Demo of Battle Arcade's game board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4b718bb8-497c-49e2-a96e-c46fbb10be52" width=480 height=320>
 
 This branch allows developers to add the [Battle Arcade](https://bulbapedia.bulbagarden.net/wiki/Battle_Arcade) to their `pokeemerald` decompilation projects.
 
@@ -17,37 +17,33 @@ This is not a 1:1 recreation of the Battle Arcade. The goal was able re-imagine 
 ## Duplicate Items Allowed
 <img alt="Gif of the player entering the Battle Arcade while violating Item Clause" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
 
-The Battle Facilities in `pokeemerald` typically enforce [Item Clause](), but this restriction is removed when registering for the Battle Arcade. Players will receive their items back at the end of the challenge. 
+The Battle Facilities in `pokeemerald` typically enforce [Item Clause](https://bulbapedia.bulbagarden.net/wiki/Rule_variants#Rules), but this restriction is removed when registering for the Battle Arcade. Players will receive their items back at the end of the challenge. 
 
 ## Game Board
 
 ### User Interface
-<img alt="Gif of the player playing the Game Board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
+<img alt="Gif of the player playing the Game Board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/d8979990-f376-4134-b5e5-66b4e5560f0d)" width=480 height=320>
 
 The Game Board returns, with all of the same functionality from Generation 4. 
 
 ### Events 
-<img alt="Gif of the player landing on an event and a battle beginning" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
+<img alt="Gif of the player landing on an event and a battle beginning" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/58ef170e-40cc-46e8-a81a-941ffb23f725" width=480 height=320>
 
 Most[\*]() of the events from Generation 4 return, and function exactly as they did in Generation 4. Events last for the same duration as they do in Generation 4 (one battle or one challenge). 
 
 ### Snow Overworld
-<img alt="Gif of the hail event triggering" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
+<img alt="Gif of the hail event triggering" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0f009502-a638-4985-8cbc-294b28cb03b1" width=480 height=320>
 
-The Hail effect from the Game Board works by setting the Snow overworld effect. This effect is broken in vanilla `pokeemerald`, but [a fix]() has been implemented.
+The Hail effect from the Game Board works by setting the Snow overworld effect. This effect is broken in vanilla `pokeemerald`, but [a fix](https://github.com/pret/pokeemerald/wiki/Fix-Snow-Weather) has been implemented.
 
 ### Minimally Invasive
 Most of the functions used for the Battle Arcade minimally interact with the existing scripts for the Battle Frontier, in order to reduce conflicts and help developers more easily integrate the branch in their code base. It is possible for a developer to replace an existing facility with the Battle Arcade, as opposed to a standalone facility as it is now.
 
 ## Frontier Features
-### Record / Rest / Level
-<img alt="Gif of the player recording their last battle and then taking a rest" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2ada5d01-ce34-45c1-b0d0-d37afce46ddb" width=480 height=320>
+### Level
+<img alt="Gif of the player trying to enter Lvl 60 mons for Lvl 50 Challenge" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2ada5d01-ce34-45c1-b0d0-d37afce46ddb" width=480 height=320>
 
-Features from `pokeemerald`'s Battle Facilities return:
-
-- Record: Use the Battle Recorder to save the player's last battle.
-- Rest: Player can save and turn off the game in the middle of a challenge. Booting up the game returns to the challenge.
-- Level Mode: 
+Level Mode from `pokeemerald`'s Battle Facilities return:
     - Level 50: All opposing Pokémon are Level 50. The player can only use Pokémon that are less than level 51.
     - Open Level: All opposing Pokémon match the level of the player's highest level Pokémon, but is no less than 60.
 
@@ -66,7 +62,6 @@ Features from `pokeemerald`'s Battle Facilities return:
 This branch comes with the scripts required for the entire facility to work. Optionally, the developer can pull the `battle_arcade_maps` branch, which features the Lobby and Battle Room (copied from the Battle Pike). `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
 
 ### Fog / Trick Room
-<img alt="Screenshot showing the player with their cursor on the Normal type, and a window showing the Pokémon used to achieve the highest streak." src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/93883d26-e874-4aba-b360-c4997851c388" width=480 height=320>
 
 The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in pokeemerald and therefore are disabled from ever being generated. If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implementation can manually enable these.
 
@@ -131,7 +126,6 @@ If you pulled the `battle_arcade` branch, this feature will not work out of the 
 * [`data/maps/BattleArcade_BattleRoom/scripts.inc`](https://github.com/PokemonSanFran/pokeemerald/blob/battle_arcade/data/maps/BattleArcade_BattleRoom/scripts.inc) has the mapscripts that are required to go in the arena of the Battle Room of the Battle Arcade.
 
 All aforementioned directories contain `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
-
 
 # Unfinished Functionality
 I will happily accept a pull request to add missing functionality. Please reach out if you'd like to collaborate! I am `pkmnsnfrn` on Discord.
