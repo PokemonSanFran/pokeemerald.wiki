@@ -137,10 +137,13 @@ All aforementioned directories contain `.pory` files are also included for devel
 I will happily accept a pull request to add missing functionality. Please reach out if you'd like to collaborate! I am `pkmnsnfrn` on Discord.
 
 ## Link Multi Battles
-Generation 4 allows players to participate in the Battle Arcade with another human on a seperate Nintendo DS system. The branch currently contains all of the text required for Link Multis, and some of the required registration scripts.
+Generation 4 allows players to participate in the Battle Arcade with another human on a separate Nintendo DS system. The branch currently contains all of the text required for Link Multis, and some of the required registration scripts.
 
 ## Overworld Effects
-The original Battle Arcade plays an overworld animation for the impacted participant during an event, and shows that effect on a montitor. 
+The original Battle Arcade plays an overworld animation for the impacted participant during an event, and shows that effect on a monitor. 
+
+## CRT Scanlines
+The Game Board has an effect where scanlines appear, as if the board was being viewed on a CRT display.
 
 # Support
 ## Frequently Asked Questions (FAQ)
