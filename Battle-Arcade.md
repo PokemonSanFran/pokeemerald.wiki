@@ -7,19 +7,19 @@
 
 This branch allows developers to add the [Battle Arcade](https://bulbapedia.bulbagarden.net/wiki/Battle_Arcade) to their `pokeemerald` decompilation projects.
 
-The Battle Arcade is a battle facility challenge introduced in [Pokémon Platinum](https://bulbapedia.bulbagarden.net/wiki/Pokemon_Platinum) that takes place in the Battle Frontier. The goal is for challengers to win seven consectuive battles while getting randomly assigned effects to their or the enemy's party.
+The Battle Arcade is a battle facility challenge introduced in [Pokémon Platinum](https://bulbapedia.bulbagarden.net/wiki/Pokemon_Platinum) that takes place in the Battle Frontier. The goal is for challengers to win seven consecutive battles while getting randomly assigned effects to their or the enemy's party.
 
 This is not a 1:1 recreation of the Battle Arcade. The goal was able re-imagine the Battle Arcade as a [Battle Facility](https://bulbapedia.bulbagarden.net/wiki/Battle_facility) in `pokeemerald`, adhering to the common conventions of `pokeemerald` while retaining the original spirit of the battle mode. 
+
+[Battle Arcade Documentation](https://github.com/PokemonSanFran/pokeemerald/wiki/arcade_documentation)
 
 # Features 
 ## Duplicate Items Allowed
 <img alt="Gif of the player entering the Battle Arcade while violating Item Clause" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
 
-The Battle Facilities in `pokeemerald` typically enforce [Item Clause](), but this restriction is removed when registering for the Battle Arcade. Players will recieve their items back at the end of the challenge. 
+The Battle Facilities in `pokeemerald` typically enforce [Item Clause](), but this restriction is removed when registering for the Battle Arcade. Players will receive their items back at the end of the challenge. 
 
 ## Game Board
-
-[Battle Arcade Panels and Events Logic]()
 
 ### User Interface
 <img alt="Gif of the player playing the Game Board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
@@ -54,8 +54,8 @@ Features from `pokeemerald`'s Battle Facilities return:
 ### Symbols
 <img alt="Gif of the player getting the Silver Print" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4c38c54f-8ae7-4f3f-96de-f3d12c5e9829" width=480 height=320>
 
-* After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 35) battles in a row, the player recieves `FLAG_ARCADE_SILVER_PRINT`. 
-* After winning `ARCADE_GOLD_BATTLE_NUMBER` (default 70) battles in a row, the player recieves `FLAG_ARCADE_GOLD_PRINT`.
+* After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 35) battles in a row, the player receives `FLAG_ARCADE_SILVER_PRINT`. 
+* After winning `ARCADE_GOLD_BATTLE_NUMBER` (default 70) battles in a row, the player receives `FLAG_ARCADE_GOLD_PRINT`.
 * For each of the aforementioned milestones, the ~~Pike Queen~~ Arcade Star Dahlia will challenge the player.
 
 ## Optional
@@ -68,7 +68,7 @@ This branch comes with the scripts required for the entire facility to work. Opt
 ### Fog / Trick Room
 <img alt="Screenshot showing the player with their cursor on the Normal type, and a window showing the Pokémon used to achieve the highest streak." src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/93883d26-e874-4aba-b360-c4997851c388" width=480 height=320>
 
-The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in pokeemerald and therefore are disabled from ever being generated. If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implemenation can manually enable these.
+The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in pokeemerald and therefore are disabled from ever being generated. If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implementation can manually enable these.
 
 # Changes from Generation 4
 
