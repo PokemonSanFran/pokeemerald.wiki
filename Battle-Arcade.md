@@ -88,7 +88,7 @@ You can manually implement the features using [the diff between this branch and 
 
 # Warnings
 ## Saveblock2 space
-The Battle Arcade consumes 2 variables, 2 flags, and X bytes of space on `gSaveblock2`.
+The Battle Arcade consumes 2 variables, 2 flags, and 34 bytes of space on `gSaveblock2`.
 * One variable for storing the item that is given to the player or enemy for the "Give Item" event. This is generated at the beginning of a challenge and remains the same for the entirety of the challenge.
 * One variable for storing the berry that is given to the player or enemy for the "Give Berry" event. This is generated at the beginning of a challenge and remains the same for the entirety of the challenge.
 * Two flags to indicate that the player has achieved the Silver and Gold Prints.
@@ -97,14 +97,19 @@ The Battle Arcade consumes 2 variables, 2 flags, and X bytes of space on `gSaveb
 ```c
 struct CursorData
 {
-	u8 speed:3; // A Bytes
-	u8 position:5; // A Bytes
-	bool8 isRandom:1; // A Bytes
+	u8 speed:3; // 3 bits 
+	u8 position:5; // 5 bits 
+	bool8 isRandom; // 1 bit
 }__attribute__((packed));
 
-// FRONTIER_MODE_COUNT * FRONTIER_LVL_MODE_COUNT * X = YY bytes
-u16 arcadeWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; 
-u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT];
+struct CursorData gameCursor; // 2 bytes (have to round up)
+u16 arcadeWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
+u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
+
+// FRONTIER_MODE_COUNT is 4
+// FRONTIER_LVL_MODE_COUNT is 2
+// u16 is 8 bytes
+// FRONTIER_MODE_COUNT * FRONTIER_LVL_MODE_COUNT * u16 = 16 bytes
 ```
 
 # Usage
