@@ -1,6 +1,6 @@
 # WARNING: this branch isn't ready for public usage, use at your own risk. there are optimizations I want to make before I release.
 
-![Battle Arcade Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/f1ec30d5-b3d3-4bd8-94ec-323fa4e488b7)
+![Battle Arcade Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/47e08072-3d73-4efc-9a15-5f401031018f)
 
 # Introduction
 <img alt="Demo of Battle Arcade's game board" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/809a41b2-f177-4b9c-a86e-283e143e8d31" width=480 height=320>
