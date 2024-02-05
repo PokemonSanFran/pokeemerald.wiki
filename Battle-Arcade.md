@@ -40,7 +40,7 @@ The Hail effect from the Game Board works by setting the Snow overworld effect. 
 Most of the functions used for the Battle Arcade minimally interact with the existing scripts for the Battle Frontier, in order to reduce conflicts and help developers more easily integrate the branch in their code base. It is possible for a developer to replace an existing facility with the Battle Arcade, as opposed to a standalone facility as it is now.
 
 ## Symbols
-<img alt="Gif of the player getting the Silver Print" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4c38c54f-8ae7-4f3f-96de-f3d12c5e9829" width=480 height=320>
+<img alt="Gif of the player getting the Silver Print" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/317c997c-2e5b-4b7b-b6fd-50d483f45e94" width=480 height=320>
 
 * After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 35) battles in a row, the player receives `FLAG_ARCADE_SILVER_PRINT`. 
 * After winning `ARCADE_GOLD_BATTLE_NUMBER` (default 70) battles in a row, the player receives `FLAG_ARCADE_GOLD_PRINT`.
