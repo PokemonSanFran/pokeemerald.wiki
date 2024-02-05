@@ -15,7 +15,7 @@ This is not a 1:1 recreation of the Battle Arcade. The goal was able re-imagine 
 
 # Features 
 ## Duplicate Items Allowed
-<img alt="Gif of the player entering the Battle Arcade while violating Item Clause" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/9daaac31-1857-4962-b47b-d8348c1ab7c2" width=480 height=320>
+<img alt="Gif of the player entering the Battle Arcade while violating Item Clause" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/82946199-4502-4e5b-aabe-66a77f99ff56" width=480 height=320>
 
 The Battle Facilities in `pokeemerald` typically enforce [Item Clause](https://bulbapedia.bulbagarden.net/wiki/Rule_variants#Rules), but this restriction is removed when registering for the Battle Arcade. Players will receive their items back at the end of the challenge. 
 
