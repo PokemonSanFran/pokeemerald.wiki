@@ -93,29 +93,29 @@ Each column represents the current Challenge Number. If there is no checkmark fo
 
 | Event | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Lower HP      |0|1|1|1|1|1|1|
-| Poison        |1|0|1|0|0|0|1|
-| Paralyze      |1|0|1|0|0|0|1|
-| Burn          |1|0|1|0|0|0|1|
-| Sleep         |0|0|0|0|1|1|1|
-| Freeze        |0|0|0|0|1|1|1|
-| Give Berry    |1|1|1|0|0|0|1|
-| Give Item     |0|0|0|1|1|1|1|
-| Level Up      |0|1|1|1|1|1|1|
-| Sun           |0|1|1|0|0|0|1|
-| Rain          |0|1|1|0|0|0|1|
-| Sand          |0|1|1|0|0|0|1|
-| Hail          |0|1|1|0|0|0|1|
-| Fog           |0|0|0|1|0|1|1|
-| Trick Room    |0|0|0|1|0|1|1|
-| Swap          |1|1|1|1|1|1|1|
-| Speed Up      |1|1|1|0|0|0|1|
-| Speed Down    |1|1|1|1|1|1|1|
-| Random        |0|0|0|0|1|1|1|
-| Give BP Small |0|0|0|1|1|1|1|
-| No Battle     |0|0|0|0|1|1|1|
-| Give BP Big   |0|0|0|0|0|0|1|
-| No Event      |1|1|1|1|1|1|1|
+| Lower HP      | |✅|✅|✅|✅|✅|✅|
+| Poison        |✅| |✅| | | |✅|
+| Paralyze      |✅| |✅| | | |✅|
+| Burn          |✅| |✅| | | |✅|
+| Sleep         | | | | |✅|✅|✅|
+| Freeze        | | | | |✅|✅|✅|
+| Give Berry    |✅|✅|✅| | | |✅|
+| Give Item     | | | |✅|✅|✅|✅|
+| Level Up      | |✅|✅|✅|✅|✅|✅|
+| Sun           | |✅|✅| | | |✅|
+| Rain          | |✅|✅| | | |✅|
+| Sand          | |✅|✅| | | |✅|
+| Hail          | |✅|✅| | | |✅|
+| Fog           | | | |✅| |✅|✅|
+| Trick Room    | | | |✅| |✅|✅|
+| Swap          |✅|✅|✅|✅|✅|✅|✅|
+| Speed Up      |✅|✅|✅| | | |✅|
+| Speed Down    |✅|✅|✅|✅|✅|✅|✅|
+| Random        | | | | |✅|✅|✅|
+| Give BP Small | | | |✅|✅|✅|✅|
+| No Battle     | | | | |✅|✅|✅|
+| Give BP Big   | | | | | | |✅|
+| No Event      |✅|✅|✅|✅|✅|✅|✅|
 
 #### Special Events
 Battle Number is `(winstreak % 7) + 1)`. 
@@ -123,14 +123,14 @@ Each column represents the current Battle Number. If there is no checkmark for t
 
 | Event | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Swap          |1 | 1 | 1 | 1 | 1 | 1 | 0 |
-| Speed Up      |1 | 1 | 1 | 1 | 1 | 1 | 0 |
-| Speed Down    |1 | 1 | 1 | 1 | 1 | 1 | 0 |
-| Random        |1 | 1 | 1 | 1 | 1 | 1 | 0 |
-| Give BP Small |1 | 0 | 1 | 0 | 1 | 0 | 0 |
-| No Battle     |0 | 1 | 0 | 1 | 0 | 1 | 0 |
-| Give BP Big   |0 | 1 | 0 | 1 | 0 | 1 | 0 |
-| No Event      |1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| Swap          | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |
+| Speed Up      | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |
+| Speed Down    | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |
+| Random        | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |   |
+| Give BP Small | ✅ |   | ✅ |   | ✅ |   |   |
+| No Battle     |   | ✅ |   | ✅ |   | ✅ |   |
+| Give BP Big   |   | ✅ |   | ✅ |   | ✅ |   |
+| No Event      | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Cursor
 Once the countdown reaches zero, a cursor appears. At the beginning of a challenge, it will appear on Panel 0, the top -left most panel.
