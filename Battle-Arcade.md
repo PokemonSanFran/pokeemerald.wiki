@@ -39,15 +39,7 @@ The Hail effect from the Game Board works by setting the Snow overworld effect. 
 ### Minimally Invasive
 Most of the functions used for the Battle Arcade minimally interact with the existing scripts for the Battle Frontier, in order to reduce conflicts and help developers more easily integrate the branch in their code base. It is possible for a developer to replace an existing facility with the Battle Arcade, as opposed to a standalone facility as it is now.
 
-## Frontier Features
-### Level
-<img alt="Gif of the player trying to enter Lvl 60 mons for Lvl 50 Challenge" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/2ada5d01-ce34-45c1-b0d0-d37afce46ddb" width=480 height=320>
-
-Level Mode from `pokeemerald`'s Battle Facilities return:
-    - Level 50: All opposing Pokémon are Level 50. The player can only use Pokémon that are less than level 51.
-    - Open Level: All opposing Pokémon match the level of the player's highest level Pokémon, but is no less than 60.
-
-### Symbols
+## Symbols
 <img alt="Gif of the player getting the Silver Print" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/4c38c54f-8ae7-4f3f-96de-f3d12c5e9829" width=480 height=320>
 
 * After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 35) battles in a row, the player receives `FLAG_ARCADE_SILVER_PRINT`. 
@@ -57,7 +49,7 @@ Level Mode from `pokeemerald`'s Battle Facilities return:
 ## Optional
 
 ### Maps / Scripts
-<img alt="Gif showing the maps for the BattleRoom and BattleLobby in Porymap" src="https://i.imgur.com/4PxbDgy.gif" width=480 height=320>
+<img alt="Gif showing the maps for the BattleRoom and BattleLobby in Porymap" src="https://i.imgur.com/S0oiHHf.gif" width=480 height=320>
 
 This branch comes with the scripts required for the entire facility to work. Optionally, the developer can pull the `battle_arcade_maps` branch, which features the Lobby and Battle Room (copied from the Battle Pike). `.pory` files are also included for developers that utilize [poryscript](https://github.com/huderlem/poryscript/).
 
