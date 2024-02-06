@@ -165,7 +165,7 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [Kurausukun](https://github.com/Kurausukun)
 * Translated and interpreted how Platinum's Battle Arcade worked
 
-## [mystic magnetism]()
+## [mystic magnetism](https://reliccastle.com/members/19612/)
 * Created all sprites and backgrounds adapted from Platinum
 
 # CHANGELOG 
