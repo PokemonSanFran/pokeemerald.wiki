@@ -165,6 +165,9 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [Kurausukun](https://github.com/Kurausukun)
 * Translated and interpreted how Platinum's Battle Arcade worked
 
+## [mystic magnetism]()
+* Created all sprites and backgrounds adapted from Platinum
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
