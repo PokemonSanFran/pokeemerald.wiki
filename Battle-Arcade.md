@@ -64,7 +64,9 @@ This branch comes with the scripts required for the entire facility to work. Opt
 
 ### Fog / Trick Room
 
-The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in pokeemerald and therefore are disabled from ever being generated. If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implementation can manually enable these.
+The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in `pokeemerald` and therefore are disabled from ever being generated. 
+
+If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implemenation of Trick Room or Fog can manually enable these by removing the checks for `RHH_EXPANSION`.
 
 # Changes from Generation 4
 
@@ -98,27 +100,28 @@ You can manually implement the features using [the diff between this branch and 
 # Warnings
 ## Saveblock2 space
 The Battle Arcade consumes 2 variables, 2 flags, and 34 bytes of space on `gSaveblock2`.
-* One variable for storing the item that is given to the player or enemy for the "Give Item" event. This is generated at the beginning of a challenge and remains the same for the entirety of the challenge.
-* One variable for storing the berry that is given to the player or enemy for the "Give Berry" event. This is generated at the beginning of a challenge and remains the same for the entirety of the challenge.
+* Two variables for storing the item / berry that is given to the player or enemy for the "Give Item / Berry" event. This is generated at the beginning of a challenge and remains the same for the entirety of the challenge.
 * Two flags to indicate that the player has achieved the Silver and Gold Prints.
 * `CursorData` stores the speed at which the cursor moves, the position of the cursor at the end of the last game, and the mode of the cursor. These are generated at the end of every game and need to persist until the beginning of the next game. They are reset at the beginning of a challenge.
 
 ```c
 struct CursorData
 {
-	u8 speed:3; // 3 bits 
-	u8 position:5; // 5 bits 
+	u8 speed:3; // 3 bits
+	u8 position:5; // 5 bits
 	bool8 isRandom; // 1 bit
 }__attribute__((packed));
+// 2 bytes total
 
 struct CursorData gameCursor; // 2 bytes (have to round up)
-u16 arcadeWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
-u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
-
 // FRONTIER_MODE_COUNT is 4
 // FRONTIER_LVL_MODE_COUNT is 2
 // u16 is 8 bytes
 // FRONTIER_MODE_COUNT * FRONTIER_LVL_MODE_COUNT * u16 = 16 bytes
+u16 arcadeWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
+u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
+
+// 34 bytes total
 ```
 
 # Usage
@@ -176,3 +179,9 @@ n/a
 
 ## [1.0.1] - XXXX-XX-XX
 ### Fixed
+
+# TODO
+- verify saveblock and struct sizes to be exact
+- take videos for each scenario describe
+- PR Trick Room and Pledges refactor to expansion
+- Verify that GameResult is using the correct bitfield
