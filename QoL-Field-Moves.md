@@ -122,6 +122,9 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
+## [RavePossum](https://github.com/ravepossum
+* Updated branch to properly build when using modern compiler
+
 ## [Pyredrid](https://github.com/Pyredrid)
 * Created the original ["Surfboard instead of HM Surf"](https://www.pokecommunity.com/showpost.php?p=10407444)
 
