@@ -122,7 +122,7 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
-## [RavePossum](https://github.com/ravepossum
+## [RavePossum](https://github.com/ravepossum)
 * Updated branch to properly build when using modern compiler
 
 ## [Pyredrid](https://github.com/Pyredrid)
@@ -143,6 +143,10 @@ All changes to this project will be documented in this section. The format is ba
 ## Unreleased
 * A constant has been introduced to [`include/qol_field_moves.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h) which impacts the Field Move related animations in [`object_event_anims.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/src/data/object_events/object_event_anims.h) which will allow developers to control the speed at which each Field Move occurs.
 * Secret Power now has Tool, Can Learn and Automatic Use functionality.
+
+## [1.1.1] - 2024-04-03
+### Added
+* Updated branch to properly build when using modern compiler. ([RavePossum](https://gitlab.com/ravepossum)) · ([453ee86e0](https://github.com/PokemonSanFran/pokeemerald/commit/453ee86e0e2bfebeb981699f442ea968b2a14f62))
 
 ## [1.1.0] - 2024-01-15
 ### Added
