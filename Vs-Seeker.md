@@ -246,15 +246,12 @@ If you got some use out of this feature, please consider donating.
 ## [Bassoonian](https://github.com/Bassoonian)
 * [Performed code review for expansion](https://github.com/rh-hideout/pokeemerald-expansion/pull/3256)
 
+## [RavePossum](https://github.com/ravepossum)
+* Updated branch to properly build when using modern compiler
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.1] - 2024-??-??
-### Fixed
-* ???
-
-### Removed
-* ???
-
+## [1.0.1] - 2024-04-06
 ### Added
-* ???
+* Updated branch to properly build when using modern compiler. ([RavePossum](https://github.com/ravepossum)) · ([1007cc241](https://github.com/PokemonSanFran/pokeemerald/commit/1007cc24122f8c92114997fda2b0fe788124f2c1))
