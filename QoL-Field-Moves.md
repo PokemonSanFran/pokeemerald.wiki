@@ -146,7 +146,7 @@ All changes to this project will be documented in this section. The format is ba
 
 ## [1.1.1] - 2024-04-03
 ### Added
-* Updated branch to properly build when using modern compiler. ([RavePossum](https://gitlab.com/ravepossum)) · ([453ee86e0](https://github.com/PokemonSanFran/pokeemerald/commit/453ee86e0e2bfebeb981699f442ea968b2a14f62))
+* Updated branch to properly build when using modern compiler. ([RavePossum](https://github.com/ravepossum)) · ([453ee86e0](https://github.com/PokemonSanFran/pokeemerald/commit/453ee86e0e2bfebeb981699f442ea968b2a14f62))
 
 ## [1.1.0] - 2024-01-15
 ### Added
