@@ -198,11 +198,15 @@ We are currently not taking any donations, so please donate to some of our favor
 * Refactored `Task_PokevialLoop`, 
 * Suggested use of bitfields and converting `pokevial` into a struct for increased reability and use of use
 
+## [RavePossum](https://github.com/ravepossum)
+* Updated branch to properly build when using modern compiler
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 n/a
 
-## [1.0.1] - XXXX-XX-XX
-### Fixed
+## [1.0.1] - 2024-04-06
+### Added
+* Updated branch to properly build when using modern compiler. ([RavePossum](https://github.com/ravepossum)) · ([3438cff31](https://github.com/PokemonSanFran/pokeemerald/commit/3438cff3196e436a065e70c022f93e9be1c32809))
