@@ -654,6 +654,9 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [Tustin2121](https://github.com/tustin2121)
 * Fixed the object fading issue
 
+## [RavePossum](https://github.com/ravepossum)
+* Updated branch to properly build when using modern compiler
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -663,6 +666,10 @@ All changes to this project will be documented in this section. The format is ba
 * Magic numbers for subquest ids have been replaced with constants that are relative to the parent quest, allowing for easier addition and removal of subquests. It will no longer be required to renumber every quest to accommodate new or old ones. ([MeekRhino#2126](https://github.com/meekrhino))
 * Constants are used for identifying members of the `sSideQuests` struct, making it easier to identify individual quests. ([MeekRhino#2126](https://github.com/meekrhino))
 * `QuestMenu_GetSetSubquestState` and `subquestmenu` no longer take the ID of the parent quest, and will now only function using the specific ID  of the subquest. Each subquest can be accessed via an assigned constant, cutting down on the amount of code and memorization required to call subquests.
+
+## [1.1.5] - 2024-04-06
+### Added
+* Updated branch to properly build when using modern compiler. ([RavePossum](https://github.com/ravepossum)) · ([cd904877d](https://github.com/PokemonSanFran/pokeemerald/commit/cd904877d2c3ecba46eed866c6c813426b8b9b94))
 
 ## [1.1.4] - 2023-5-3
 ### Fixed
