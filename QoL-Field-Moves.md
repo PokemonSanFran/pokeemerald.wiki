@@ -122,6 +122,9 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
+## [Zatsu](https://twitter.com/NotAnArchemage)
+* Suggested to only check for `FIELD_MOVE_FAIL` to reduce conflicts with community branches
+
 ## [RavePossum](https://github.com/ravepossum)
 * Updated branch to properly build when using modern compiler
 
@@ -143,6 +146,10 @@ All changes to this project will be documented in this section. The format is ba
 ## Unreleased
 * A constant has been introduced to [`include/qol_field_moves.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h) which impacts the Field Move related animations in [`object_event_anims.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/src/data/object_events/object_event_anims.h) which will allow developers to control the speed at which each Field Move occurs.
 * Secret Power now has Tool, Can Learn and Automatic Use functionality.
+
+## [1.1.2] - 2024-05-06
+### Added
+* Updated CheckForObjectEventCollision to explicitly look for `FIELD_MOVE_FAIL`. ([Zatsu](https://twitter.com/NotAnArchemage)) · ([a9977922d](https://github.com/PokemonSanFran/pokeemerald/commit/a9977922df4ef42cf5af7950d4b27349159204e5))
 
 ## [1.1.1] - 2024-04-03
 ### Added
