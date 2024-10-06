@@ -1,5 +1,6 @@
 # Resources
 * **HUGE** thanks to Kurausukun for helping make this happen.
+* Thanks to Magpie for discovering Performance Points.
 * [Conversation where this information was worked on](https://discord.com/channels/442462691542695948/1092314695341445192) (requires joining the [pret discord](https://pret.github.io/))
 * [Source code in question](https://github.com/gainax3/retsam_00jupc/tree/main/src/frontier/roulette)
 
@@ -54,16 +55,50 @@ If this panel is selected, what happens? There are 22 different events:
 |Give BP Big   | Special | Get 3BP with no other event |
 |No Event      | Special | Battle with no event |
 
-## Generation
+## Performance Points
 
+`performancePoints` are calculated at the end of every battle and added to the current total. Performance Points are reset to zero at the beginning of a challenge.
+
+### Turns
+If the last battle was less meets a criteria in the left column, the corresponding number of points is awarded.
+
+| Turns | Points |
+| --- | --- |
+| 0 - 2 | 10 |
+| 3 - 4 | 6 |
+| 5 - 6 | 4 |
+| 7 - 8 | 2 |
+| 9+ | 0 |
+
+### Fainted Mons
+Points are awarded for the number of fainted Pokémon in the Player's (or their Multi Battle partner) party.
+
+| Number of Mons | Points |
+| --- | --- |
+| 0 | 8 |
+| 1 | 6 |
+| 2 | 4 |
+| 3 | 0 |
+| 4 | 0 |
+
+### Status
+Points are awarded for the number of Pokémon in the Player's (or their Multi Battle partner) party that were inflicted with a non-volatile status condition.
+
+| Number of Mons | Points |
+| --- | --- |
+| 0 | 6 |
+| 1 | 4 |
+| 2 | 2 |
+| 3 | 0 |
+| 4 | 0 |
+
+## Generation
 For each panel, the impact is randomly chosen, and then an event is chosen based on the impact of the panel.
 
 ### Impact
 Each column is the percentage chance of an impact being generated for a specific panel.
 
-Win Streak is the number of wins in the player's current streak. This will be referred to as `winStreak`.
-
-| `winStreak` | Opponent | Player | All | Special
+| `performancePoints` | Opponent | Player | All | Special
 | --- | --- | --- | --- | --- |
 | 0 | 10% | 75% | 10% | 5% |
 | 1 | 10% | 75% | 10% | 5% |
