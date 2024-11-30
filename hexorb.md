@@ -1,7 +1,8 @@
 ![Hexorb Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/03cdd3e2-da6d-4aa5-8699-78e708e7a45f)
 
 # Introduction
-https://files.catbox.moe/62om3t.mp4
+
+https://github.com/user-attachments/assets/e2970589-730e-4b2d-95a3-bf99d9bbe84d
 
 This branch allows developers to use the Hexorb item in their decomp projects. This implementation was inspired by the Pokémon Center Clerk found in [Pokémon Run and Bun](https://www.pokecommunity.com/threads/pok%C3%A9mon-run-bun-v1-07.493223/).
 
@@ -32,7 +33,9 @@ This branch adds `ITEM_HEXORB` as an item. It is stored in `POCKET_KEY_ITEMS`, a
 [![Mermaid chart explaining the flow of the Pokevial](https://mermaid.ink/img/pako:eNpdUkuP0zAQ_isjXyhSdlXn0aQ5wKVIVAgtYuGC04NJJiRaPyrHaQlt_zu20xaxByf-HvPNOPGJ1LpBUpJW6GPdcWPh26ZSlD0d0By1EQ1oA59wgq1FOewqFbPvAw7wRb_goefCMQljG-0pwSc00PEDgtQGwXZcwRIa7Qre75wzXbCtarWRN-8tBfoBUO7ttHtbqey1qx6NQWVBjfKng7qdI7139X_vwfZCwJE7s9UwDnjvEPrnjG0H2LtTTtCOQkzQIRfYBLF43daNb_9NePTJ4WxKA7Yt1tYPsF6wjy7jWvPGTeLTvUKXC_YVpXYVNAwcSLpgT3tUsw2ea4OovOCkh4d3sVuJW-cJh3PmNqsboF7OPVL6vHZvuvQP9_WvXDrD_FZQzHh1lSmJiEQjed-4v32qFEBFbIcSK1K6bcPNS0UqdXE-Plr9PKmalNaMGJFx33CLm57_MlySsuViuLMfmt5qcyf3XJHyRH6TMqHxY5wUq4TSZV6kWRyRiZTZY0qzJM9ius6LOEvzS0T-aO1SaUQwZH2eL2S4lyHwR9BDg8tfC4Hkmw?type=png)](https://mermaid.live/edit#pako:eNpdUkuP0zAQ_isjXyhSdlXn0aQ5wKVIVAgtYuGC04NJJiRaPyrHaQlt_zu20xaxByf-HvPNOPGJ1LpBUpJW6GPdcWPh26ZSlD0d0By1EQ1oA59wgq1FOewqFbPvAw7wRb_goefCMQljG-0pwSc00PEDgtQGwXZcwRIa7Qre75wzXbCtarWRN-8tBfoBUO7ttHtbqey1qx6NQWVBjfKng7qdI7139X_vwfZCwJE7s9UwDnjvEPrnjG0H2LtTTtCOQkzQIRfYBLF43daNb_9NePTJ4WxKA7Yt1tYPsF6wjy7jWvPGTeLTvUKXC_YVpXYVNAwcSLpgT3tUsw2ea4OovOCkh4d3sVuJW-cJh3PmNqsboF7OPVL6vHZvuvQP9_WvXDrD_FZQzHh1lSmJiEQjed-4v32qFEBFbIcSK1K6bcPNS0UqdXE-Plr9PKmalNaMGJFx33CLm57_MlySsuViuLMfmt5qcyf3XJHyRH6TMqHxY5wUq4TSZV6kWRyRiZTZY0qzJM9ius6LOEvzS0T-aO1SaUQwZH2eL2S4lyHwR9BDg8tfC4Hkmw)
 
 ## Registered Key Item
-https://files.catbox.moe/2s0wva.mp4
+
+https://github.com/user-attachments/assets/328650ee-5275-459b-8c13-52d2afb4d158
+
 Players can set the Hexorb as a registered Key Item and use it from the field. Upon completion, they will return to the field.
 
 ## Set Status
@@ -43,28 +46,38 @@ When the player uses the Hexorb, they are prompted to select a Pokémon. If a va
 ### Eggs
 If the player selects an Egg, nothing happens.
 ### Fainted
-https://files.catbox.moe/nnwbsp.mp4
+
+https://github.com/user-attachments/assets/a975fc13-a826-47bc-91ed-1ae0b8661e11
+
 If the player selects a fainted Pokémon, they are informed that the Hexorb will have no effect, and prompted to select another Pokémon.
 
 ### `HEXORB_BLOCK_STATUS`
 Developers can change this define in `include/hexorb.h`. `HEXORB_BLOCK_STATUS` is `FALSE` by default.
 
-https://files.catbox.moe/v2t4m9.mp4
+https://github.com/user-attachments/assets/2409ae39-3465-4960-87bf-35c6e671e2da
+
 When it is `FALSE`, if the selected Pokémon already has a non-volatile status condition, the Hexorb will overwrite the Pokémon existing status condition.
 
-https://files.catbox.moe/2ua68q.mp4
+https://github.com/user-attachments/assets/f948a2c5-5017-4429-ac14-86b418c96021
+
 When it is `TRUE`, if the selected Pokémon already has a non-volatile status condition, the Hexorb cannot give a status condition to that Pokémon. If the player tries, they will be informed of the failure and prompted to choose another Pokémon.
 
 ### Ability
-https://files.catbox.moe/4ci6ai.mp4
+
+https://github.com/user-attachments/assets/3d584e0c-367a-4bd1-aebf-edb04f185a6b
+
 If the player selects a Pokémon with an Ability that can prevent a specific status condition and a status condition that is blocked by that Ability the player is informed of the failure and prompted to choose another status condition.
 
 ### Type
-https://files.catbox.moe/s2a03o.mp4
+
+https://github.com/user-attachments/assets/338bab57-e894-4180-86e5-ac5ddca6a8ee
+
 If the player selects a Pokémon with a type that can prevent a specific status condition and a status condition that is blocked by one of the type's of that Pokémon, the player is informed of the failure and prompted to choose another status condition.
 
 ## Frostbite
-https://files.catbox.moe/eddk25.mp4
+
+https://github.com/user-attachments/assets/a9b73caa-1070-4d13-bdc3-f9a6108d8c1c
+
 If `B_USE_FROSTBITE` is `TRUE`, all instances of Freeze and replaced by Frostbite.
 
 # Known Issues
