@@ -1,5 +1,3 @@
-![Hexorb Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/03cdd3e2-da6d-4aa5-8699-78e708e7a45f)
-
 # Introduction
 
 https://github.com/user-attachments/assets/e2970589-730e-4b2d-95a3-bf99d9bbe84d
@@ -21,16 +19,13 @@ git pull psf-expansion hexorb # This pulls in the pokevial feature branch
 ## Manual merge
 If your project is:
 * Too far behind `pokeemerald-expansion`
-* Using a different base (pokeemerald or pokefirered)
+* Using a different base (`pokeemerald` or `pokefirered`)
 * Some other reason that I can't think of
 
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald-expansion](https://github.com/PokemonSanFran/pokeemerald-expansion/compare/hexorb/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
 
 # Usage
-This branch adds `ITEM_HEXORB` as an item. It is stored in `POCKET_KEY_ITEMS`, and can be used by the Player outside of battle. Hexorb cannot be used during battle.
-
-## Pokévial Player Flow
-[![Mermaid chart explaining the flow of the Pokevial](https://mermaid.ink/img/pako:eNpdUkuP0zAQ_isjXyhSdlXn0aQ5wKVIVAgtYuGC04NJJiRaPyrHaQlt_zu20xaxByf-HvPNOPGJ1LpBUpJW6GPdcWPh26ZSlD0d0By1EQ1oA59wgq1FOewqFbPvAw7wRb_goefCMQljG-0pwSc00PEDgtQGwXZcwRIa7Qre75wzXbCtarWRN-8tBfoBUO7ttHtbqey1qx6NQWVBjfKng7qdI7139X_vwfZCwJE7s9UwDnjvEPrnjG0H2LtTTtCOQkzQIRfYBLF43daNb_9NePTJ4WxKA7Yt1tYPsF6wjy7jWvPGTeLTvUKXC_YVpXYVNAwcSLpgT3tUsw2ea4OovOCkh4d3sVuJW-cJh3PmNqsboF7OPVL6vHZvuvQP9_WvXDrD_FZQzHh1lSmJiEQjed-4v32qFEBFbIcSK1K6bcPNS0UqdXE-Plr9PKmalNaMGJFx33CLm57_MlySsuViuLMfmt5qcyf3XJHyRH6TMqHxY5wUq4TSZV6kWRyRiZTZY0qzJM9ius6LOEvzS0T-aO1SaUQwZH2eL2S4lyHwR9BDg8tfC4Hkmw?type=png)](https://mermaid.live/edit#pako:eNpdUkuP0zAQ_isjXyhSdlXn0aQ5wKVIVAgtYuGC04NJJiRaPyrHaQlt_zu20xaxByf-HvPNOPGJ1LpBUpJW6GPdcWPh26ZSlD0d0By1EQ1oA59wgq1FOewqFbPvAw7wRb_goefCMQljG-0pwSc00PEDgtQGwXZcwRIa7Qre75wzXbCtarWRN-8tBfoBUO7ttHtbqey1qx6NQWVBjfKng7qdI7139X_vwfZCwJE7s9UwDnjvEPrnjG0H2LtTTtCOQkzQIRfYBLF43daNb_9NePTJ4WxKA7Yt1tYPsF6wjy7jWvPGTeLTvUKXC_YVpXYVNAwcSLpgT3tUsw2ea4OovOCkh4d3sVuJW-cJh3PmNqsboF7OPVL6vHZvuvQP9_WvXDrD_FZQzHh1lSmJiEQjed-4v32qFEBFbIcSK1K6bcPNS0UqdXE-Plr9PKmalNaMGJFx33CLm57_MlySsuViuLMfmt5qcyf3XJHyRH6TMqHxY5wUq4TSZV6kWRyRiZTZY0qzJM9ius6LOEvzS0T-aO1SaUQwZH2eL2S4lyHwR9BDg8tfC4Hkmw)
+This branch adds `ITEM_HEXORB` as an item. It is stored in `POCKET_KEY_ITEMS`, and can be used by the player outside of battle. Hexorb cannot be used during battle.
 
 ## Registered Key Item
 
@@ -45,6 +40,7 @@ When the player uses the Hexorb, they are prompted to select a Pokémon. If a va
 
 ### Eggs
 If the player selects an Egg, nothing happens.
+
 ### Fainted
 
 https://github.com/user-attachments/assets/a975fc13-a826-47bc-91ed-1ae0b8661e11
@@ -89,7 +85,7 @@ If `B_USE_FROSTBITE` is `TRUE`, all instances of Freeze and replaced by Frostbit
 # Support
 ## Frequently Asked Questions (FAQ)
 ### Why doesn't this cleanly merge with `pokeemerald`?
-This feature is only for pokeemerald-expansion. I will happily promote and credit somebody that ports the work to `pokeemerald`, but I have no interest in doing so.
+This feature is only for pokeemerald-expansion. I will happily credit and link to somebody that ports this work to `pokeemerald`, but I have no interest in doing so.
 
 ## Other Questions
 If you have read all of the documentation here and still have questions, please [ask a good question](https://www.freecodecamp.org/news/how-to-ask-good-questions-as-a-developer-9f71ff809b63/) in the [#decomps channel of the RHH Discord server](https://discord.gg/6CzjAG6GZk). Please tag `pkmnsnfrn` and we will try to help if we can.
