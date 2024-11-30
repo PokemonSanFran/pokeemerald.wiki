@@ -29,4 +29,8 @@ In many video games, it is common to have a foe that you simply cannot defeat. I
 
 ![Demo of QoL Field Moves Features](https://github-production-user-asset-6210df.s3.amazonaws.com/77138753/268829337-823b5832-cfe9-43d3-b463-4d10c15d9244.gif)
 
-This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convinent.
+This branch allows developers to make the use of [Field Moves](https://bulbapedia.bulbagarden.net/wiki/Field_move) more convenient.
+***
+[![hexorb Header](https://github.com/user-attachments/assets/019f15ad-84f3-4584-a0be-3bb44cb00650)](https://github.com/PokemonSanFran/pokeemerald/wiki/hexorb)
+
+This branch allows developers to use the Hexorb item in their decomp projects. This implementation was inspired by the Pokémon Center Clerk found in [Pokémon Run and Bun](https://www.pokecommunity.com/threads/pok%C3%A9mon-run-bun-v1-07.493223/). This item allows the player to give the Pokémon in their party a status condition.
