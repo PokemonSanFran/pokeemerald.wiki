@@ -14,6 +14,13 @@ This branch allows developers to use the Pokévial item in their decomp projects
 
 The Pokévial heals the player's party.
 
+### Skip Party Cutscene
+When `POKEVIAL_SKIP_CUTSCENE` is set to `TRUE` in `include/pokevial.h`, the Pokévial will not go to the party scene and simply print a message to indicate that the item worked.
+
+| Field | Bag |
+| --- | --- |
+|![Player using the Pokévial from the field with the cutscene skipped.](https://github.com/user-attachments/assets/85698267-49bb-497b-85a6-76c84d9702f5) | ![Player using the Pokévial from the bag with the cutscene skipped.](https://github.com/user-attachments/assets/7749551b-7140-4752-9321-bb908a2cd076) |
+
 ## Doses / Size
 <img alt="Gif of the player trying to use the Pokévial and having no doses left." src="https://github.com/PokemonSanFran/pokeemerald-fork/assets/77138753/dfccaf4f-c6c6-4cbd-a8bb-f2878d82b599" width=480 height=320>
 
@@ -206,6 +213,10 @@ All changes to this project will be documented in this section. The format is ba
 
 ## Unreleased
 n/a
+
+## [1.1.0] - 2025-04-18
+### Added
+* Added ability to skip the Pokevial cutscene via the config `POKEVIAL_SKIP_CUTSCENE`. Suggested by ([Master*](https://google.com)) · ([8e130d13f](https://github.com/PokemonSanFran/pokeemerald/commit/8e130d13f9599805dc6168761f43108761aadf56))
 
 ## [1.0.1] - 2024-04-06
 ### Added
