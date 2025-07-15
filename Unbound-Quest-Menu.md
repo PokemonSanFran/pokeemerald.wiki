@@ -196,7 +196,7 @@ Add a quest definition at the end of this list. You can name these whatever you 
 const u8 gText_SideQuestName_31[] = _("Endgame");
 const u8 gText_SideQuestDesc_31[] =_("Help fix the balance of the universe!\nGather the Infinity Gems.");
 const u8 gText_SideQuestDoneDesc_31[] = _("All in balance, as it should be.");
-const u8 gText_SidequestMap31[] = _("New York City");
+const u8 gText_SideQuestMap31[] = _("New York City");
 ```
 These are all of the strings being used for your quest. 
 
@@ -205,7 +205,7 @@ These are all of the strings being used for your quest.
 extern const u8 gText_SideQuestName_31[];
 extern const u8 gText_SideQuestDesc_31[];
 extern const u8 gText_SideQuestDoneDesc_31[];
-extern const u8 gText_SidequestMap31[];
+extern const u8 gText_SideQuestMap31[];
 ```
 You will also need to define them in the header file.
 
@@ -656,6 +656,9 @@ We are currently not taking any donations, so please donate to some of our favor
 
 ## [RavePossum](https://github.com/ravepossum)
 * Updated branch to properly build when using modern compiler
+
+## [RAP Yogurt](https://steamcommunity.com/profiles/76561198116557987)
+* Found a typo in the documentation
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
