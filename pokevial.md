@@ -216,7 +216,7 @@ n/a
 
 ## [1.1.0] - 2025-04-18
 ### Added
-* Added ability to skip the Pokevial cutscene via the config `POKEVIAL_SKIP_CUTSCENE`. Suggested by ([Master*](https://google.com)) · ([8e130d13f](https://github.com/PokemonSanFran/pokeemerald/commit/8e130d13f9599805dc6168761f43108761aadf56))
+* Added ability to skip the Pokevial cutscene via the config `POKEVIAL_SKIP_CUTSCENE`. Suggested by `master1star`· ([8e130d13f](https://github.com/PokemonSanFran/pokeemerald/commit/8e130d13f9599805dc6168761f43108761aadf56))
 
 ## [1.0.1] - 2024-04-06
 ### Added
