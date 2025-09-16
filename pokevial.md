@@ -214,6 +214,10 @@ All changes to this project will be documented in this section. The format is ba
 ## Unreleased
 n/a
 
+## [1.1.1] - 2025-09-16
+### Fixed
+* Changed pokevial script command from using `0xe3` to using the previously defined but unused `SCR_OP_POKEVIAL`. This solves a bug that randomly manifested when using some `pokevial` scripting commands. Discovered by `harbringerofruination`· ([e63dddecd](https://github.com/PokemonSanFran/pokeemerald/commit/e63dddecd703082ff95e0c33b5c71a479235d530))
+
 ## [1.1.0] - 2025-04-18
 ### Added
 * Added ability to skip the Pokevial cutscene via the config `POKEVIAL_SKIP_CUTSCENE`. Suggested by `master1star`· ([8e130d13f](https://github.com/PokemonSanFran/pokeemerald/commit/8e130d13f9599805dc6168761f43108761aadf56))
