@@ -122,6 +122,9 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
+## [DavidJCobb](https://google.com)
+* Suggested an update to `CanUse_` functions to decrease the number of cycles used with every step
+
 ## [Zatsu](https://twitter.com/NotAnArchemage)
 * Suggested to only check for `FIELD_MOVE_FAIL` to reduce conflicts with community branches
 
@@ -146,6 +149,10 @@ All changes to this project will be documented in this section. The format is ba
 ## Unreleased
 * A constant has been introduced to [`include/qol_field_moves.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/include/qol_field_moves.h) which impacts the Field Move related animations in [`object_event_anims.h`](https://github.com/PokemonSanFran/pokeemerald/blob/qol_field_moves/src/data/object_events/object_event_anims.h) which will allow developers to control the speed at which each Field Move occurs.
 * Secret Power now has Tool, Can Learn and Automatic Use functionality.
+
+## [1.1.3] - 2025-11-04
+### Fixed
+* Updated `CanUse_` functions to early return if a check fails, saving CPU cycles. ([DavidJCobb](https://google.com)) · ([6aca12359](https://github.com/PokemonSanFran/pokeemerald/commit/6aca123596726a5c7bfb3371cb5b42633739052b))
 
 ## [1.1.2] - 2024-05-06
 ### Added
