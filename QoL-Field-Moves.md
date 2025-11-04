@@ -152,7 +152,7 @@ All changes to this project will be documented in this section. The format is ba
 
 ## [1.1.3] - 2025-11-04
 ### Fixed
-* Updated `CanUse_` functions to early return if a check fails, saving CPU cycles. ([DavidJCobb](https://google.com)) · ([6aca12359](https://github.com/PokemonSanFran/pokeemerald/commit/6aca123596726a5c7bfb3371cb5b42633739052b))
+* Updated `CanUse_` functions to early return if a check fails, saving CPU cycles. ([DavidJCobb](https://google.com)) · ([ae68f3018](https://github.com/PokemonSanFran/pokeemerald/commit/ae68f3018e22d0b4d40b4ba75478178070ba274b))
 
 ## [1.1.2] - 2024-05-06
 ### Added
