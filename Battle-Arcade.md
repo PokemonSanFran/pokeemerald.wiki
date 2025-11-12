@@ -29,7 +29,7 @@ The Game Board returns, with all of the same functionality from Generation 4.
 ### Events 
 <img alt="Gif of the player landing on an event and a battle beginning" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/58ef170e-40cc-46e8-a81a-941ffb23f725" width=480 height=320>
 
-Most[\*]() of the events from Generation 4 return, and function exactly as they did in Generation 4. Events last for the same duration as they do in Generation 4 (one battle or one challenge). 
+Most[\*](https://github.com/PokemonSanFran/pokeemerald/wiki/Battle-Arcade#fog--trick-room) of the events from Generation 4 return, and function exactly as they did in Generation 4. Events last for the same duration as they do in Generation 4 (one battle or one challenge). 
 
 ### Snow Overworld
 <img alt="Gif of the hail event triggering" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/0f009502-a638-4985-8cbc-294b28cb03b1" width=480 height=320>
@@ -42,8 +42,8 @@ Most of the functions used for the Battle Arcade minimally interact with the exi
 ## Symbols
 <img alt="Gif of the player getting the Silver Print" src="https://github.com/PokemonSanFran/pokeemerald/assets/77138753/317c997c-2e5b-4b7b-b6fd-50d483f45e94" width=480 height=320>
 
-* After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 35) battles in a row, the player receives `FLAG_ARCADE_SILVER_PRINT`. 
-* After winning `ARCADE_GOLD_BATTLE_NUMBER` (default 70) battles in a row, the player receives `FLAG_ARCADE_GOLD_PRINT`.
+* After winning `ARCADE_SILVER_BATTLE_NUMBER` (default 21) battles in a row, the player receives `FLAG_ARCADE_SILVER_PRINT`. 
+* After winning `ARCADE_GOLD_BATTLE_NUMBER` (default 49) battles in a row, the player receives `FLAG_ARCADE_GOLD_PRINT`.
 * For each of the aforementioned milestones, the ~~Pike Queen~~ Arcade Star Dahlia will challenge the player.
 
 ## Optional
@@ -57,7 +57,7 @@ This branch comes with the scripts required for the entire facility to work. Opt
 
 The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in `pokeemerald` and therefore are disabled from ever being generated. 
 
-If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implemenation of Trick Room or Fog can manually enable these by removing the checks for `RHH_EXPANSION`.
+If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implementation of Trick Room or Fog can manually enable these by removing the checks for `RHH_EXPANSION`.
 
 # Changes from Generation 4
 
@@ -116,7 +116,6 @@ u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 
 ```
 
 # Usage
-
 ## Script Dependency
 If you pulled the `battle_arcade` branch, this feature will not work out of the box.
 
@@ -156,6 +155,12 @@ We are currently not taking any donations, so please donate to some of our favor
 * [First Nations Development Institute](https://www.charitynavigator.org/ein/541254491)
 
 # Contributors 
+## [Magpie](https://www.youtube.com/channel/UC870lm1bflmFQ22O2dahO1A)
+* Discovered Performance Points
+
+## [Joggel](https://www.pokecommunity.com/threads/pok%C3%A9mon-parallel-emerald-v1-2.525245/) | [PCG](https://github.com/PCG06) | [Aereon](https://github.com/aereon767455) | [The Chef](https://www.roblox.com/users/7867058229/profile)
+* Playtested and found bugs
+
 ## [Kurausukun](https://github.com/Kurausukun)
 * Translated and interpreted how Platinum's Battle Arcade worked
 
