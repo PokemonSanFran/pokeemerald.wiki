@@ -1,7 +1,8 @@
 # Resources
 * **HUGE** thanks to Kurausukun for helping make this happen.
 * Thanks to [Magpie](https://www.youtube.com/channel/UC870lm1bflmFQ22O2dahO1A) for discovering Performance Points.
-* [Conversation where this information was worked on](https://discord.com/channels/442462691542695948/1092314695341445192) (requires joining the [pret discord](https://pret.github.io/))
+* [Conversation where this information was worked on](https://discord.com/channels/442462691542695948/1092314695341445192) (requires joining the [pret discord](https://discord.gg/d5dubZ3))
+* [Conversation about performance points](https://discord.com/channels/248092719321317376/1290954595513667647) (requires joining the [Battle Facilities Discord](https://discord.gg/vwyKTsUNKK))
 * [Source code in question](https://github.com/gainax3/retsam_00jupc/tree/main/src/frontier/roulette)
 
 # Game Board
