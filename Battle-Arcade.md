@@ -107,7 +107,7 @@ struct CursorData
 struct CursorData gameCursor; // 2 bytes (have to round up)
 // FRONTIER_MODE_COUNT is 4
 // FRONTIER_LVL_MODE_COUNT is 2
-// u16 is 8 bytes
+// u16 is 2 bytes
 // FRONTIER_MODE_COUNT * FRONTIER_LVL_MODE_COUNT * u16 = 16 bytes
 u16 arcadeWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
 u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 bytes
@@ -177,11 +177,6 @@ n/a
 ### Fixed
 
 # TODO
-- verify saveblock and struct sizes to be exact
-- take videos for each scenario describe
-- PR Trick Room and Pledges refactor to expansion
-- Verify that GameResult is using the correct bitfield
-* add trick room effect after expansion PR
 * remove all debug scripts and files
 * triple check all files and diff
 * Revert makefile, remove poryscript
