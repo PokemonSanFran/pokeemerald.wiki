@@ -1,14 +1,5 @@
 # WARNING: this branch isn't ready for public usage, use at your own risk. there are optimizations I want to make before I release.
 
-TODO
-* add trick room effect after expansion PR
-* remove all debug scripts and files
-* triple check all files and diff
-* Revert makefile, remove poryscript
-* Remove extra lines from .inc file
-* push battle_aracde to battle_arcade_maps
-* Rip out maps and push to battle_arcade
-
 ![Battle Arcade Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/47e08072-3d73-4efc-9a15-5f401031018f)
 
 # Introduction
@@ -185,3 +176,10 @@ n/a
 - take videos for each scenario describe
 - PR Trick Room and Pledges refactor to expansion
 - Verify that GameResult is using the correct bitfield
+* add trick room effect after expansion PR
+* remove all debug scripts and files
+* triple check all files and diff
+* Revert makefile, remove poryscript
+* Remove extra lines from .inc file
+* push battle_aracde to battle_arcade_maps
+* Rip out maps and push to battle_arcade
