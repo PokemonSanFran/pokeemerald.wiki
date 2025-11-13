@@ -55,7 +55,7 @@ This branch comes with the scripts required for the entire facility to work. Opt
 
 The Battle Arcade has two events for creating a Fog event and starting the battle with Trick Room. These do not exist in `pokeemerald` and therefore are disabled from ever being generated. 
 
-If the developer is using `pokeemerald-expansion`, these will be automatically enabled. Developers using a custom implementation of Trick Room or Fog can manually enable these by removing the checks for `RHH_EXPANSION`.
+If the developer is using `pokeemerald-expansion`, these will be automatically enabled. (`VAR_STARTING_STATUS` must be defined for Trick Room to work.) Developers using a custom implementation of Trick Room or Fog can manually enable these by removing the checks for `RHH_EXPANSION`.
 
 # Changes from Generation 4
 
