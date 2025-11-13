@@ -158,7 +158,7 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [Magpie](https://www.youtube.com/channel/UC870lm1bflmFQ22O2dahO1A)
 * Discovered Performance Points
 
-## [Joggel](https://www.pokecommunity.com/threads/pok%C3%A9mon-parallel-emerald-v1-2.525245/) | [Aereon](https://github.com/aereon767455) | [PCG](https://github.com/PCG06) | [The Chef](https://www.roblox.com/users/7867058229/profile)
+## [Joggel](https://www.pokecommunity.com/threads/pok%C3%A9mon-parallel-emerald-v1-2.525245/) | [Aereon](https://youtube.com/@aereon_gaming) | [PCG](https://github.com/PCG06) | [The Chef](https://www.roblox.com/users/7867058229/profile)
 * Playtested and found bugs
 
 ## [Kurausukun](https://github.com/Kurausukun)
@@ -177,6 +177,7 @@ n/a
 ### Fixed
 
 # TODO
+* inline all text
 * remove all debug scripts and files
 * triple check all files and diff
 * Revert makefile, remove poryscript
