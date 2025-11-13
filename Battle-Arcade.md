@@ -1,5 +1,3 @@
-# WARNING: this branch isn't ready for public usage, use at your own risk. there are optimizations I want to make before I release.
-
 ![Battle Arcade Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/47e08072-3d73-4efc-9a15-5f401031018f)
 
 # Introduction
@@ -117,7 +115,7 @@ u16 arcadeRecordWinStreaks[FRONTIER_MODE_COUNT][FRONTIER_LVL_MODE_COUNT]; // 16 
 
 # Usage
 ## Script Dependency
-If you pulled the `battle_arcade` branch, this feature will not work out of the box.
+⚠️ If you pull the `battle_arcade` branch, this feature will not work out of the box. ⚠️
 
 * [`data/scripts/battle_arcade_battle.inc`](https://github.com/PokemonSanFran/pokeemerald/blob/battle_arcade/data/scripts/battle_arcade_battle.inc) and [`data/scripts/battle_arcade_registration.inc`](https://github.com/PokemonSanFran/pokeemerald/blob/battle_arcade/data/scripts/battle_arcade_registration.inc) have all of the functions for the Battle Arcade to work, but all of the calls to map specific scripts have been commented out. You will need to manually re-enable them.
     * To start a Battle Arcade challenge, run the script `BattleArcade_Registration_EventScript_Attendant`.
@@ -175,12 +173,3 @@ n/a
 
 ## [1.0.1] - XXXX-XX-XX
 ### Fixed
-
-# TODO
-* inline all text
-* remove all debug scripts and files
-* triple check all files and diff
-* Revert makefile, remove poryscript
-* Remove extra lines from .inc file
-* push battle_aracde to battle_arcade_maps
-* Rip out maps and push to battle_arcade
