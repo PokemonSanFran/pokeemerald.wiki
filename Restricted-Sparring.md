@@ -1,5 +1,3 @@
-# WARNING: this branch isn't ready for public usage, use at your own risk. there are optimizations I want to make before I release.
-
 ![Restricted Sparring Header](https://github.com/PokemonSanFran/pokeemerald/assets/77138753/f1ec30d5-b3d3-4bd8-94ec-323fa4e488b7)
 
 # Introduction
@@ -85,7 +83,7 @@ Players will recieve Battle Points at the end of the challenge, not after every 
 
 There is no level scaling for opposing Trainers.
 
-## Dynymax
+## Dynamax
 
 Players cannot Dynamax.
 
@@ -112,6 +110,8 @@ If your project is:
 You can manually implement the features using [the diff between this branch and vanilla pokeemerald](https://github.com/PokemonSanFran/pokeemerald/compare/restricted_sparring/) as a guide. You will need to manually edit or create each of these files in your project to properly recreate the feature.
 
 # Warnings
+## Required Flags and Variables
+Restricted Sparring requires two variables and one flag in order to function properly. These are set to `0` by default, and must be defined in `include/config.h`. **If these are not defined, the feature will not work.**
 ## Saveblock2 space
 Restricted Sparring consumes 36 bytes of space in `gSaveblock2`, used for storing the number of wins for each types and each level mode.
 
@@ -210,6 +210,12 @@ If the player achieves a streak of `SPARRING_BP_BONUS_MATCH` for that type and L
 
 There are not enough unused palettes in the overworld to support three unique mon icons. Using a [dynamic overworld palette management system](https://github.com/pret/pokeemerald/wiki/Feature-Branches/#dynamic-ow-pals) will resolve this issue.
 
+
+# Unfinished Functionality
+I will happily accept a pull request to add missing functionality. Please reach out if you'd like to collaborate! I am `pkmnsnfrn` on Discord.
+## Mastered Types Crown
+Generation 8 shows a crown icon next to the name of type in the list of Types that have been mastered. This has been started in `ShowRestrictedSparringMarkWindow`, but has not been finished.
+
 # Support
 ## Frequently Asked Questions (FAQ)
 n/a
@@ -229,6 +235,12 @@ We are currently not taking any donations, so please donate to some of our favor
 # Contributors 
 ## [EightVelociraptors](https://www.twitch.tv/EightVelociraptors)
 * Tested the feature from a player perspective
+
+## [Joggel](https://www.pokecommunity.com/threads/pok%C3%A9mon-parallel-emerald-v1-2.525245/)
+* Playtested and found bugs
+
+## [`pokeemerald-expansion`](https://github.com/rh-hideout/pokeemerald-expansion)
+* The wording around flags and vars that need to be defined was taken from expansion.
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
