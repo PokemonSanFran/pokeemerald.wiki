@@ -242,6 +242,9 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [`pokeemerald-expansion`](https://github.com/rh-hideout/pokeemerald-expansion)
 * The wording around flags and vars that need to be defined was taken from expansion.
 
+## [Pawkkie](https://www.twitch.tv/pawkkie)
+* Tested and reviewed documentation
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
