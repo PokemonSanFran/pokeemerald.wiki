@@ -143,7 +143,7 @@ struct RestrictedSparring restrictedSparring[NUMBER_OF_MON_TYPES][FRONTIER_LVL_M
 # Usage
 
 ## Script Dependency
-If you pulled the `restricted_sparring` branch, this feature will not work out of the box.
+⚠️ If you pulled the `restricted_sparring` branch, this feature will not work out of the box. ⚠️
 
 * [`data/scripts/restricted_sparring.inc`](https://github.com/PokemonSanFran/pokeemerald/blob/restricted_sparring_maps/data/scripts/restricted_sparring.inc) has all of the scripts for Restricted Sparring to work, but all of the calls to map specific scripts have been commented out. You will need to manually re-enable them.
 * [`data/maps/MasterDojo_Lobby/scripts.inc`](https://github.com/PokemonSanFran/pokeemerald/tree/restricted_sparring_maps/data/maps/MasterDojo_Lobby) has the mapscripts that are required to go in the entrance or lobby of your intended Battle Facility.
