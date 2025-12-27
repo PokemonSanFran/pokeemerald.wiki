@@ -245,11 +245,15 @@ We are currently not taking any donations, so please donate to some of our favor
 ## [Pawkkie](https://www.twitch.tv/pawkkie)
 * Tested and reviewed documentation
 
+## [Jaizu](https://linktr.ee/Jaizu)
+* Found a typo
+
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 n/a
 
-## [1.0.1] - XXXX-XX-XX
+## [1.0.1] - 2025-12-27
 ### Fixed
+* Fixed typo in `include/config.h`. ([Jaizu](https://linktr.ee/Jaizu)) · ([2a4a539))](https://github.com/PokemonSanFran/pokeemerald/commit/2a4a539e4b886403831b66f144ac26939c1d55ee)) 
