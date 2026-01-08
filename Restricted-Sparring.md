@@ -247,12 +247,17 @@ We are currently not taking any donations, so please donate to some of our favor
 
 ## [Jaizu](https://linktr.ee/Jaizu)
 * Found a typo
+* Found a OOB bug
 
 # CHANGELOG 
 All changes to this project will be documented in this section. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project tries to adhere to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
 n/a
+
+## [1.0.2] - 2025-1-8
+### Fixed
+* OOB issue with saved pokemon data between type and level`. ([Jaizu](https://linktr.ee/Jaizu)) · ([de708def0))](https://github.com/PokemonSanFran/pokeemerald/commit/de708def038f638effff4a6198f8eda1c16db89c)) 
 
 ## [1.0.1] - 2025-12-27
 ### Fixed
